@@ -1,7 +1,6 @@
 import {
   Inject,
   Injectable,
-  InternalServerErrorException,
   UnauthorizedException,
 } from '@nestjs/common';
 import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
@@ -14,7 +13,9 @@ import type { ITokenService } from '../../ports/TokenService.js';
 import { TokenService } from '../../ports/TokenService.js';
 import { AuthConfigPort } from '../../ports/AuthConfigPort.js';
 import type { IAuthConfig } from '../../ports/AuthConfigPort.js';
-
+import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import { REFRESH_TOKEN_TTL_MS } from '../../auth/constants.js';
 
 
 
@@ -27,13 +28,13 @@ export class LoginUseCase {
     @Inject(PasswordHasher)
       private readonly hasher: IPasswordHasher,
     @Inject(TokenService)
-      private readonly token: ITokenService,
-    @Inject(AuthConfigPort)
-      private readonly authConfig: IAuthConfig,
+      private readonly tokenService: ITokenService,
+    @Inject(RefreshTokenRepository)
+      private readonly refreshTokenRepo: IRefreshTokenRepository
   ) {}
 
 
-  async execute(dto: LoginDto): Promise<{accessToken: string}> {
+  async execute(dto: LoginDto): Promise<{accessToken: string, refreshToken: string}> {
 
     const email: Email = Email.criarEmail(dto.email);
     const user = await this.userRepo.findByEmail(email);
@@ -48,15 +49,21 @@ export class LoginUseCase {
       throw new UnauthorizedException('Credenciais inválidas');
     }
 
-    const secret = this.authConfig.getJwtSecret();
 
-    const accessToken = await this.token.sign(
-      { sub: user.id, role: user.props.role },
-      secret
-    );
+    const accessToken = this.tokenService.signAccessToken({
+      sub: user.id,
+      role: user.props.role
+    })
+    const refreshToken = this.tokenService.generatedRefreshToken();
+    const tokenHash = this.tokenService.hashRefreshToken(refreshToken)
 
-    return { accessToken };
-    
+    await this.refreshTokenRepo.create({
+      userId: user.id,
+      tokenHash: tokenHash,
+      expiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS)
+    })
+
+    return { accessToken, refreshToken };
 
   }
 

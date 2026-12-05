@@ -27,3 +27,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Produto = Prisma.ProdutoModel
+/**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel

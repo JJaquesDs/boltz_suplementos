@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type {
-  IUserRepository,
-  UserRepository,
+  IUserRepository
 } from '../../../../domain/repositories/UserRepository.js';
 import { PrismaService } from '../../../../prisma/prisma.service.js'; // import NORMAL, o Nest usa a classe
 import { PrismaUserMapper } from '../mappers/PrismaUserMapper.js';

@@ -1,3 +1,5 @@
+import cookieParser from 'cookie-parser';
+
 import {INestApplication, ValidationPipe} from "@nestjs/common";
 import { InvalidEmailExceptionFilter } from './infra/http/filters/InvalidEmailExceptionFilter.js';
 import { EmailConflictExceptionFilter } from './infra/http/filters/EmailConflictExceptionFilter.js';
@@ -21,8 +23,11 @@ export function configureApp(app: INestApplication) {
       new ForbiddenActionExceptionFIlter()
     );
 
+    // para aceitar cookies
     app.enableCors({
       origin: process.env.FRONTEND_URL, credentials: true
     });
+
+    app.use(cookieParser());
 
 }

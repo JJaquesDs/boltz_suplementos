@@ -14,6 +14,8 @@ import { AuthConfigPort } from '../../application/ports/AuthConfigPort.js';
 import { NestAuthConfigAdapter } from '../config/NestAuthConfigAdapter.js';
 import { TokenService } from '../../application/ports/TokenService.js';
 import { JwtTokenService } from '../security/JwtTokenService.js';
+import { RefreshTokenRepository } from '../../domain/repositories/RefreshTokenRepository.js';
+import { PrismaRefreshTokenRepository } from '../database/prisma/repository/PrismaRefreshTokenRepository.js';
 
 
 @Module({
@@ -27,10 +29,11 @@ import { JwtTokenService } from '../security/JwtTokenService.js';
     UpdateUserCase,
     UserFind,
     LoginUseCase,
-    {provide: TokenService, useClass: JwtTokenService},
+    { provide: TokenService, useClass: JwtTokenService },
     { provide: AuthConfigPort, useClass: NestAuthConfigAdapter},
     { provide: UserRepository, useClass: PrismaUserRepository },
     { provide: PasswordHasher, useClass: BcryptPasswordHasher },
+    { provide: RefreshTokenRepository, useClass: PrismaRefreshTokenRepository },
   ],
 })
 export class UserModule {}

@@ -34,7 +34,7 @@ export class UserController {
     private readonly updateUserUseCase: UpdateUserCase,
   ) {}
 
-  @Post('create')
+  @Post('/create')
   async create(@Body() dto: CreateUserDto): Promise<UserResponseDTO> {
     return this.createUserUseCase.execute(dto);
   }
