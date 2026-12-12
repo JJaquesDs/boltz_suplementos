@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="3bdea41597e2665516a301d22df6b839429b1fd8" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MVtkyyK2Kr95kmzo8jIYagvRHM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Vitest.AuthController (HTTP).Login bloqueado não entra.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.AuthController (HTTP).executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.AuthController (HTTP).login ok: devolve só o accessToken e grava o refresh em cookie httpOnly.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GetMeUseCase.Usuário existe, devolve id, name, email, password.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GetMeUseCase.Usuário não encontrado.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.150 falhas, chave não consome memória a cima do  limite.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.3 falhas na mesma chave.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.A falha mais antiga da janela e não mais antiga de todas.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.A falha mais antiga e mais antiga dentro da janela.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.Chave que nunca falhou não adiciona contador e mais antiga.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.Descarta a chave mais recente ao passar do limite.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chabe.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chave.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.Varredura das chaves.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.esquece falhas fora da janela.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.GuardarTentativasNaMemoria.registra 3 falhas na mesma chave.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.Email inexistente consulta de senhas nem é chamado.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.Ocorreu tudo certo .executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.Senha errada registra erro 1 vez e nao registra sucesso.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.bloqueado: não consulta o banco, não roda o bcrypt e não registra falha.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LoginUserUseCase.tudo certo: registra sucesso, cria a sessão e devolve os tokens.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.PoliticaTentativasLogin.Acertar um login com email não vai desbloquear o ip.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.PoliticaTentativasLogin.Bloqueia na 50° falha do mesmo ip.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.PoliticaTentativasLogin.Bloqueia na 5° falha do mesmo email e ip.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.PoliticaTentativasLogin.Tempo de espera de acordo com primeira falha.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.PoliticaTentativasLogin.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.UpdateUserCase.Atualiza apenas o nome e não devolve a senha.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\typescript\\lib&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\module" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\security\module" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\use_cases\LoginUsersUseCase" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\modules" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Vitest.AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires">
+    <configuration name="AuthController (HTTP).Login bloqueado não entra" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/boltz_backend/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/boltz_backend" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/boltz_backend/test/auth.controller.e2e-spec.ts" />
+      <test-names>
+        <test-name value="AuthController (HTTP)" />
+        <test-name value="Login bloqueado não entra" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/boltz_backend/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/boltz_backend" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/boltz_backend/test/auth.controller.e2e-spec.ts" />
+      <test-names>
+        <test-name value="AuthController (HTTP)" />
+        <test-name value="Logout, Set-cookie apaga e valor vazio em expires" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="AuthController (HTTP).login ok: devolve só o accessToken e grava o refresh em cookie httpOnly" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/boltz_backend/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/boltz_backend" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/boltz_backend/test/auth.controller.e2e-spec.ts" />
+      <test-names>
+        <test-name value="AuthController (HTTP)" />
+        <test-name value="login ok: devolve só o accessToken e grava o refresh em cookie httpOnly" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="GetMeUseCase.Usuário existe, devolve id, name, email, password" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/boltz_backend/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/boltz_backend" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.spec.ts" />
+      <test-names>
+        <test-name value="GetMeUseCase" />
+        <test-name value="Usuário existe, devolve id, name, email, password" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="LoginUserUseCase" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/boltz_backend/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/boltz_backend" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.spec.ts" />
+      <test-names>
+        <test-name value="LoginUserUseCase" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Vitest.AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires" />
+        <item itemvalue="Vitest.LoginUserUseCase" />
+        <item itemvalue="Vitest.GetMeUseCase.Usuário existe, devolve id, name, email, password" />
+        <item itemvalue="Vitest.AuthController (HTTP).login ok: devolve só o accessToken e grava o refresh em cookie httpOnly" />
+        <item itemvalue="Vitest.AuthController (HTTP).Login bloqueado não entra" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10968.77" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
+      <created>1795447709242</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795447709242</updated>
+      <workItem from="1795447710355" duration="2992000" />
+      <workItem from="1795631052494" duration="2474000" />
+      <workItem from="1795662886020" duration="2000" />
+      <workItem from="1795692895188" duration="1704000" />
+      <workItem from="1795697302075" duration="862000" />
+      <workItem from="1795701229058" duration="8380000" />
+      <workItem from="1795740277888" duration="234000" />
+      <workItem from="1795890420728" duration="14488000" />
+      <workItem from="1795924048089" duration="5387000" />
+      <workItem from="1795931040546" duration="5622000" />
+      <workItem from="1795970654435" duration="25125000" />
+      <workItem from="1796037529761" duration="6403000" />
+      <workItem from="1796067586333" duration="15938000" />
+      <workItem from="1796093333479" duration="4182000" />
+      <workItem from="1796173297449" duration="3749000" />
+      <workItem from="1796229314911" duration="1683000" />
+      <workItem from="1796298252950" duration="13131000" />
+      <workItem from="1796341845760" duration="8000" />
+      <workItem from="1796488576048" duration="21248000" />
+      <workItem from="1796573036106" duration="12140000" />
+      <workItem from="1796673670431" duration="20455000" />
+      <workItem from="1796749420889" duration="10861000" />
+      <workItem from="1796773794522" duration="10132000" />
+      <workItem from="1796816709833" duration="14053000" />
+      <workItem from="1796902887261" duration="3914000" />
+      <workItem from="1797012763862" duration="8958000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+    <option name="exactExcludedFiles">
+      <list>
+        <option value="$PROJECT_DIR$/boltz_backend/prisma/prisma.service.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/prisma/prisma.service.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/prisma/prisma.service.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/enums.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/client.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/client.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/enums.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/commonInputTypes.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/client.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/enums.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/commonInputTypes.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/commonInputTypes.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/User.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/User.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/Produtos.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/Produtos.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/User.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/models/Produtos.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/prismaNamespace.js" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/prismaNamespace.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/class.d.ts" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/prismaNamespace.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/class.js.map" />
+        <option value="$PROJECT_DIR$/boltz_backend/generated/prisma/internal/class.js" />
+      </list>
+    </option>
+  </component>
+</project>

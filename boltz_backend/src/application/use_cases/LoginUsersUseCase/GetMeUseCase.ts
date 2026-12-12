@@ -1,0 +1,28 @@
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { UserRepository } from '../../../domain/repositories/UserRepository.js';
+import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
+import { AuthenticatedActor } from '../../../domain/auth/AuthenticatedActor.js';
+import { UserResponseDTO } from '../../../domain/dtos/responses/ReadUserDTO.js';
+import { toUserResponse } from '../../mappers/UserResponseMapper.js';
+
+@Injectable()
+export class GetMeUseCase {
+
+  constructor(
+    @Inject(UserRepository) private readonly userRepo: IUserRepository
+  ) {}
+
+  async execute(ator: AuthenticatedActor): Promise<UserResponseDTO>{
+
+    const user = await this.userRepo.findById(ator.id);
+
+    if (!user) {
+      throw new UnauthorizedException('Sessão inválida.')
+    }
+
+    return toUserResponse(user);
+
+  }
+
+
+}
