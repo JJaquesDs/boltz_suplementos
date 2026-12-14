@@ -10,6 +10,7 @@ export const POLITICA_LOGIN = {
   par: 5,
   // limite IP
   ip: 50,
+  // limite por email
   email: 10
 
 } as const;
@@ -24,11 +25,12 @@ export interface IPoliticaTentativasLogin {
   checar(email: string, ip: string): Promise<DecisaoLogin>;
   registraErro(email: string, ip: string): Promise<void>;
   registerSuccess(email: string, ip: string): Promise<void>;
+  sinalDeAtaque(email: string): Promise<{alerta: boolean, falhas: number}>
 }
 
 
 @Injectable()
-export class PoliticaTentativasLogin implements IPoliticaTentativasLogin{
+export class PoliticaTentativasLogin implements IPoliticaTentativasLogin {
   constructor(
     @Inject(GuardarTentativasLogin)
     private readonly guardarTentLogin: IGuardarTentativasLogin,
@@ -52,10 +54,10 @@ export class PoliticaTentativasLogin implements IPoliticaTentativasLogin{
 
   /** Registra sucesso, mas so zera par email e ip, ip continua registrado erro
    * Isso se dá pelo fato de um atacante acessar a conta para zerar os erros no IP
-  **/
+   **/
   async registerSuccess(email: string, ip: string) {
     await this.guardarTentLogin.reset(this.parChave(email, ip));
-  };
+  }
 
   async checar(email: string, ip: string): Promise<DecisaoLogin> {
     const parErro = await this.guardarTentLogin.getFalhas(
@@ -87,5 +89,16 @@ export class PoliticaTentativasLogin implements IPoliticaTentativasLogin{
       bloqueado: true,
       tentarApos: Math.max(1, Math.ceil(maisLongo / 1000)),
     };
+  }
+
+  // para enviar os alerta de sinal de um ataque a uma conta
+  async sinalDeAtaque(
+    email: string,
+  ): Promise<{ alerta: boolean; falhas: number }> {
+    const { contador } = await this.guardarTentLogin.getFalhas(
+      this.emailChave(email),
+      POLITICA_LOGIN.janelaMs,
+    );
+    return { alerta: contador === POLITICA_LOGIN.email, falhas: contador };
   }
 }

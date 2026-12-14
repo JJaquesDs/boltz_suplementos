@@ -23,6 +23,8 @@ import {
 import { PoliticaTentativasLogin } from '../../auth/PoliticaTentativasLogin.js';
 import type { IPoliticaTentativasLogin } from '../../auth/PoliticaTentativasLogin.js';
 import { LoginAttemptsException } from '../../exceptions/LoginAttemptsException.js';
+import { RegistroSeguranca } from '../../ports/RegistroSeguranca.js';
+import type { IRegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 
 
 
@@ -40,7 +42,34 @@ export class LoginUseCase {
       private readonly refreshTokenRepo: IRefreshTokenRepository,
     @Inject(PoliticaTentativasLogin)
       private readonly politicaLogin: IPoliticaTentativasLogin,
+    @Inject(RegistroSeguranca)
+      private readonly registroSeguranca: IRegistroSeguranca,
   ) {}
+
+  // para registrar falhas de login no logger
+  private async registrarFalhaLog(
+    email: string,
+    ip: string,
+    motivo: 'usuario_inexistente' | 'senha_errada',
+    inicio: number,
+  ): Promise<void> {
+
+    // registra o erro na política de login
+    await this.politicaLogin.registraErro(email, ip);
+    // registra o erro nos logs
+    this.registroSeguranca.registrar({
+      evento: 'login_falhou', email, ip, motivo, duracaoMs: Math.round(performance.now() - inicio),
+    });
+
+    const sinal = await this.politicaLogin.sinalDeAtaque(email);
+    if (sinal.alerta) {
+      this.registroSeguranca.registrar({
+        evento: 'conta_sob_ataque',
+        email,
+        falhas: sinal.falhas,
+      });
+    }
+  }
 
 
   async execute(dto: LoginDto, ip: string): Promise<{
@@ -49,29 +78,48 @@ export class LoginUseCase {
     refreshTokenExpiresAt: Date,
   }> {
 
+    // marcando instante inicial para logs
+    const inicio = performance.now();
     const email: Email = Email.criarEmail(dto.email);
 
     // se o usuário tiver bloqueado, não chega ao bcrypt e consultas em banco
     const decisao = await this.politicaLogin.checar(email.valor, ip);
-    if(decisao.bloqueado) throw new LoginAttemptsException(decisao.tentarApos);
+    if(decisao.bloqueado) {
+
+      // registra no log
+      this.registroSeguranca.registrar({
+        evento: 'login_bloqueado', email: email.valor, ip, tentarApos: decisao.tentarApos
+      });
+      throw new LoginAttemptsException(decisao.tentarApos);
+    }
 
     const user = await this.userRepo.findByEmail(email);
     // se não tem usuário com email registra erro e lança exception
     if (!user) {
-      await this.politicaLogin.registraErro(email.valor, ip);
+
+      // registra erro na política e no log
+      await this.registrarFalhaLog(email.valor, ip, 'usuario_inexistente', inicio);
+
       throw new UnauthorizedException('Credenciais inválidas');
     }
 
-    // se errar a senha, registra erro e lança exception
+    // se errar a senha, registra erros e lança exception
     const passwordMatches = await this.hasher.comparar(dto.password, user.props.password);
     if (!passwordMatches) {
 
-      await this.politicaLogin.registraErro(email.valor, ip);
+      // registrando erro no log e na política
+      await this.registrarFalhaLog(email.valor, ip, 'senha_errada', inicio);
+
       throw new UnauthorizedException('Credenciais inválidas');
     }
 
-    // Se tudo ok. Registra o sucesso (porém caso haja erros antigos o IP n zera contagem)
+    // Se tudo ok. Registra o sucesso (porém caso haja erros antigos o IP não zera contagem)
     await this.politicaLogin.registerSuccess(email.valor, ip);
+
+    // registrando sucesso e tempo da ação
+    this.registroSeguranca.registrar({
+      evento: 'login_sucesso', userId: user.id, ip, duracaoMs: Math.round(performance.now() - inicio)
+    })
 
 
     // Gera o access token e o refresh token

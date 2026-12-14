@@ -23,10 +23,15 @@ import { PoliticaTentativasLogin } from '../auth/PoliticaTentativasLogin.js';
 import { GetMeUseCase } from '../use_cases/LoginUsersUseCase/GetMeUseCase.js';
 import { SecurityModule } from '../../infra/security/module/security.module.js';
 import {RefreshTokenUseCase} from "../use_cases/LoginUsersUseCase/RefreshTokenUseCase.js";
+import { LoggingModule } from '../../infra/logs/module/logger.module.js';
 
 
 @Module({
-  imports: [PrismaModule, SecurityModule],
+  imports: [
+    PrismaModule,
+    SecurityModule,
+    LoggingModule
+  ],
   controllers: [UserController, AuthController],
   providers: [
     CreateUserUseCase,

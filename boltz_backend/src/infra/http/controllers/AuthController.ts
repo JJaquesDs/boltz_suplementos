@@ -65,12 +65,13 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async refresh(
     @Req() req: Request,
+    @Ip() ip: string,
     @Res({ passthrough: true }) res: Response,
   ): Promise<{ accessToken: string }> {
     const tokenBruto = lerRefreshCookie(req);
 
     const { accessToken, refreshToken, refreshTokenExpiresAt } =
-      await this.refreshTokenUseCase.execute(tokenBruto);
+      await this.refreshTokenUseCase.execute(tokenBruto, ip);
 
     res.cookie(
       REFRESH_COOKIE,
@@ -85,11 +86,12 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async logout(
     @Req() req: Request,
+    @Ip() ip: string,
     @Res({ passthrough: true }) res: Response,
   ): Promise<void> {
     const tokenBruto = lerRefreshCookie(req);
 
-    await this.logoutUseCase.execute(tokenBruto);
+    await this.logoutUseCase.execute(tokenBruto, ip);
 
     res.clearCookie(REFRESH_COOKIE, getRefreshCookieClearOption());
   }

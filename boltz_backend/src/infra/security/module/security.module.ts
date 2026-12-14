@@ -15,9 +15,13 @@ import { PrismaUserRepository } from '../../database/prisma/repository/PrismaRep
 import { PrismaRefreshTokenRepository } from '../../database/prisma/repository/PrismaRefreshTokenRepository.js';
 import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
 import {PrismaModule} from "../../database/prisma/modules/prisma.module.js";
+import { RegistroSeguranca } from '../../../application/ports/RegistroSeguranca.js';
+import { PinoRegistroSeguranca } from '../../logs/PinoRegistroSeguranca.js';
+import { LoggingModule } from '../../logs/module/logger.module.js';
+import { PINO_LOGGER } from '../../logs/Logger.js';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, LoggingModule],
   controllers: [],
   providers: [
     JwtGuard,

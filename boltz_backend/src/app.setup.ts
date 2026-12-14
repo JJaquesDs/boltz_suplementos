@@ -1,5 +1,5 @@
 import cookieParser from 'cookie-parser';
-
+import { logger } from './infra/logs/Logger.js'
 import {INestApplication, ValidationPipe} from "@nestjs/common";
 import { InvalidEmailExceptionFilter } from './infra/http/filters/InvalidEmailExceptionFilter.js';
 import { EmailConflictExceptionFilter } from './infra/http/filters/EmailConflictExceptionFilter.js';
@@ -7,8 +7,29 @@ import { UserNotFoundExceptionFilter } from './infra/http/filters/UserNotFoundEx
 import { ForbiddenActionExceptionFIlter } from './infra/http/filters/ForbiddenActionExceptionFIlter.js';
 import { LoginAttemptsExceptionFilter } from './infra/http/filters/LoginAttemptsEsceptionFilter.js';
 import helmet from 'helmet';
+import { pinoHttp } from 'pino-http'
+import pino from 'pino';
+import { randomUUID } from 'node:crypto';
 
 export function configureApp(app: INestApplication) {
+
+  // pino para logs http
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (_req, res) => {
+        const id = randomUUID();
+        res.setHeader('X-Request-Id', id);
+        return id;
+      },
+      customLogLevel: (_req, res, err) =>
+        err || res.statusCode >= 500
+          ? 'error'
+          : res.statusCode >= 400
+            ? 'warn'
+            : 'info',
+    }),
+  );
 
   // cabeçalhos de segurança
   app.use(helmet());

@@ -6,6 +6,8 @@ import type { ITokenService } from '../../ports/TokenService.js';
 import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
 import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
 import { REFRESH_TOKEN_TTL_MS, REUSO_MAX_MS } from '../../auth/constants.js';
+import { RegistroSeguranca } from '../../ports/RegistroSeguranca.js';
+import type { IRegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 
 @Injectable()
 export class RefreshTokenUseCase {
@@ -17,10 +19,13 @@ export class RefreshTokenUseCase {
     private readonly tokenService: ITokenService,
     @Inject(RefreshTokenRepository)
     private readonly refreshTokenRepo: IRefreshTokenRepository,
+    @Inject(RegistroSeguranca)
+    private readonly registroSeguranca: IRegistroSeguranca
   ) {}
 
   async execute(
     tokenBruto: string | undefined,
+    ip: string
   ): Promise<{ accessToken: string; refreshToken: string, refreshTokenExpiresAt: Date }> {
     // se não veio token pelo cookie, lança erro
     if (!tokenBruto) throw new UnauthorizedException('Sessão inválida.');
@@ -34,12 +39,27 @@ export class RefreshTokenUseCase {
     // se não existe, lança erro
     if (!armazenado) throw new UnauthorizedException('Sessão inválida.');
 
+    // if (armazenado.revokedAt) {
+    //   // verifica se o token já foi usado e revoga toda a família
+    //   const tkNaTolerancia = Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
+    //   if(!tkNaTolerancia) await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
+    //
+    //   throw new UnauthorizedException('Sessão inválida.')
+    // }
     if (armazenado.revokedAt) {
-      // verifica se o token já foi usado e revoga toda a família
-      const tkNaTolerancia = Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
-      if(!tkNaTolerancia) await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
+      const reusoImediato =
+        Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
 
-      throw new UnauthorizedException('Sessão inválida.')
+      if (!reusoImediato) {
+        await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
+        this.registroSeguranca.registrar({
+          evento: 'reuso_de_token',
+          userId: armazenado.userId,
+          familyId: armazenado.familyId,
+          ip,
+        });
+      }
+      throw new UnauthorizedException('Sessão inválida');
     }
 
     // se já expirou, lança erro
@@ -74,6 +94,8 @@ export class RefreshTokenUseCase {
     });
 
     if (!rotated) throw new UnauthorizedException('Sessão inválida.');
+
+    this.registroSeguranca.registrar({ evento: 'sessao_renovada', userId: user.id, ip });
 
     return { accessToken, refreshToken, refreshTokenExpiresAt: expiraEm };
   }
