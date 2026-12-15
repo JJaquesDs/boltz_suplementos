@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Teste de log" type="JavaScriptTestRunnerVitest" nameIsGenerated="true">
+    <node-interpreter value="project" />
+    <vitest-options value="--run" />
+    <envs />
+    <scope-kind value="TEST" />
+    <test-file value="$PROJECT_DIR$/boltz_backend/test" />
+    <test-names>
+      <test-name value="Teste de log" />
+    </test-names>
+    <method v="2" />
+  </configuration>
+</component>

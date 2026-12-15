@@ -1,7 +1,8 @@
 import type { SubmitEvent } from "react";
 import {useState} from "react";
-import {loginUser} from "../features/auth/apiAuth.ts";
 import {getErrorMessage} from "../api/getErrorMessage.ts";
+import {useNavigate} from "react-router-dom";
+import {useAuth} from "../features/auth/useAuth.ts";
 
 export const LoginPage = () => {
 
@@ -9,6 +10,8 @@ export const LoginPage = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event?.preventDefault();
@@ -16,9 +19,8 @@ export const LoginPage = () => {
         setLoading(true);
 
         try{
-            await loginUser({ email, password })
-
-            alert('Login com sucesso')
+            await login(email, password);
+            navigate('/dashboard');
         } catch (error) {
             getErrorMessage(error)
         } finally {

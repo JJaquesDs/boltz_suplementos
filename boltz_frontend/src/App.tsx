@@ -1,16 +1,27 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import {LoginPage} from "./pages/LoginPage.tsx";
-import {CadastroPage} from "./pages/CadastroPage.tsx";
+import { LoginPage } from "./pages/LoginPage";
+import { CadastroPage } from "./pages/CadastroPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { VisitanteRoute } from "./routes/VisitanteRoute"
+import { ProtectedRoute } from "./routes/ProtectedRoute"
 
 
 function App() {
 
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/cadastro" element={<CadastroPage/>} />
-      <Route path="/" element={<Navigate to="/login" replace />} />
-    </Routes>
+      <Routes>
+          <Route element={<VisitanteRoute />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/cadastro" element={<CadastroPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<p>Página não encontrada</p>} />
+      </Routes>
   )
 }
 

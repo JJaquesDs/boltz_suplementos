@@ -20,6 +20,11 @@ export type UpdateUserInput = {
     password: string;
 }
 
+export type LoginInput = {
+    email: string;
+    password: string;
+}
+
 export async function createUser(data: CreateUserInput): Promise<User> {
 
     const response = await http.post<User>('users/create', data);

@@ -8,7 +8,7 @@ import { ForbiddenActionExceptionFIlter } from './infra/http/filters/ForbiddenAc
 import { LoginAttemptsExceptionFilter } from './infra/http/filters/LoginAttemptsEsceptionFilter.js';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http'
-import pino from 'pino';
+import type { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'node:crypto';
 
 export function configureApp(app: INestApplication) {
@@ -34,13 +34,19 @@ export function configureApp(app: INestApplication) {
   // cabeçalhos de segurança
   app.use(helmet());
 
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true, // remove campos que nao estao no dto
-        forbidNonWhitelisted: true, // devolve 400 caso algúem tente enviar (ex: role)
-        transform: true,
-      }),
-    );
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, // remove campos que nao estao no dto
+      forbidNonWhitelisted: true, // devolve 400 caso algúem tente enviar (ex: role)
+      transform: true,
+    }),
+  );
 
     app.useGlobalFilters(
       new InvalidEmailExceptionFilter(),
@@ -52,7 +58,10 @@ export function configureApp(app: INestApplication) {
 
     // para aceitar cookies
     app.enableCors({
-      origin: process.env.FRONTEND_URL, credentials: true
+      origin: process.env.FRONTEND_URL,
+      credentials: true,
+      exposedHeaders: ['Retry-After', 'X-Request-Id'],
+      maxAge: 600
     });
 
     app.use(cookieParser());
