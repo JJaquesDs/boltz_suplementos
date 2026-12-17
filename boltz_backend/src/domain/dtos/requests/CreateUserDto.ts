@@ -1,12 +1,6 @@
-import {
-  IsEmail,
-  IsEmpty,
-  IsEnum,
-  IsNotEmpty,
-  IsString,
-  MinLength,
-} from 'class-validator';
-import { UserRoleVo, type UserRole} from '../../entities/value_objects/user-role.vo.js';
+import { IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
+
+import { Transform } from 'class-transformer';
 
 export class CreateUserDto {
   @IsString()
@@ -18,7 +12,19 @@ export class CreateUserDto {
   email: string;
 
   @IsString()
+  // transform tira tudo que não é digito
+  @Transform(
+    ({value}) => (
+      typeof value === "string" ? value.replace(/\D/g, ''): value
+    )
+  )
+  // 11 número celular (fixo de 10 não aceita)
+  @Matches(/^\d{11}$/, { message: 'Contato inválido: informe o DDD primeiro.' })
   @IsNotEmpty()
-  @MinLength(6)
+  contato: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(8)
   password: string;
 }

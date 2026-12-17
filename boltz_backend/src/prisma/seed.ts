@@ -13,6 +13,7 @@ function requireEnv(name: string): string {
 async function main() {
   const name = requireEnv('SUPERUSER_NAME');
   const email = requireEnv('SUPERUSER_EMAIL').trim().toLowerCase();
+  const contato = requireEnv('SUPERUSER_CONTATO').trim().toLowerCase();
   const password = requireEnv('SUPERUSER_PASSWORD');
 
   const prisma = new PrismaClient({
@@ -36,8 +37,10 @@ async function main() {
       data: {
         name,
         email,
+        contato,
         password: await hash(password, 10),
         role: 'SUPERUSER',
+        isAtivo: true,
       },
     });
     console.log(`SUPERUSER criado: ${email}`);

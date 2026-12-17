@@ -76,8 +76,10 @@ export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
+  contato: 'contato',
   password: 'password',
-  role: 'role'
+  role: 'role',
+  isAtivo: 'isAtivo'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

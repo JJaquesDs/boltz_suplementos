@@ -11,8 +11,10 @@ export class PrismaUserMapper {
     return new User(raw.id, {
       name: raw.name,
       email: Email.criarEmail(raw.email),
+      contato: raw.contato,
       password: raw.password,
       role: raw.role as UserRole,
+      isAtivo: true,
     });
   }
 
@@ -21,8 +23,10 @@ export class PrismaUserMapper {
       id: user.id,
       name: user.props.name,
       email: user.props.email.valor,
+      contato: user.props.contato,
       password: user.props.password,
       role: user.props.role,
+      isAtivo: true,
     };
   }
 }

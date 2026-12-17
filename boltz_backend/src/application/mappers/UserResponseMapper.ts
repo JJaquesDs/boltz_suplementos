@@ -8,7 +8,9 @@ export function toUserResponse (user: User): UserResponseDTO {
     id: user.id,
     name: user.props.name,
     email: user.props.email.valor,
+    contato: user.props.contato,
     role: user.props.role,
+    isAtivo: user.props.isAtivo,
   };
 
 }

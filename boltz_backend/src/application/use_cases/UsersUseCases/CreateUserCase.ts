@@ -30,8 +30,10 @@ export class CreateUserUseCase {
     const user = new User(randomUUID(), {
       name: dto.name,
       email,
+      contato: dto.contato,
       password: await this.hasher.hash(dto.password),
-      role: UserRoleVo.USER
+      role: UserRoleVo.USER,
+      isAtivo: true,
     });
 
     await this.userRepo.create(user);

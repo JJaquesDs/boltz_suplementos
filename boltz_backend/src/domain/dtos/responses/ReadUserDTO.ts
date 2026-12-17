@@ -4,5 +4,6 @@ export type UserResponseDTO = {
   id: string;
   name: string;
   email: string;
+  contato: string;
   role: UserRole;
 };
