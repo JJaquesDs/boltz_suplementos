@@ -6,12 +6,14 @@ import {useAuth} from "../features/auth/useAuth.ts";
 
 export const LoginPage = () => {
 
+    // estados
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const { login } = useAuth();
+    const { login, sessaoExpirada } = useAuth();
     const navigate = useNavigate();
+
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event?.preventDefault();
@@ -33,6 +35,8 @@ export const LoginPage = () => {
 
     return (
         <form onSubmit={handleSubmit}>
+
+            { sessaoExpirada && <p role="alert">Sua sessão expirou, Entre novamente.</p> }
 
             <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
             <input placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)}/>

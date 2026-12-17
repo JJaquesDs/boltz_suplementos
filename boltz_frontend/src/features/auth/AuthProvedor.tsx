@@ -6,7 +6,7 @@ import {getMe, loginUser, logoutUser} from "./apiAuth.ts";
 import {tokenStore} from "../../lib/tokenStore.ts";
 import { aoExpirarSessao } from "../../lib/authEvents.ts"
 
-export function AuthProvider({children}: { children: ReactNode }) {
+export function AuthProvedor({children}: { children: ReactNode }) {
 
     // estados
     const [user, setUser] = useState<User | null>(null);
@@ -43,7 +43,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
         });
     }, []);
 
-    //
+    // provedor de login
     const login = useCallback(async (email: string, password: string) => {
         const {accessToken} = await loginUser({email, password});
         tokenStore.set(accessToken);
@@ -57,6 +57,8 @@ export function AuthProvider({children}: { children: ReactNode }) {
         }
     }, []);
 
+
+    // provedor de logout
     const logout = useCallback(async () => {
         try {
             await logoutUser();
@@ -66,10 +68,12 @@ export function AuthProvider({children}: { children: ReactNode }) {
         tokenStore.set(null);
         setUser(null);
         setStatus('unauthenticated');
+        // sessão expirada false em logout porque quem saiu n saiu porque expirou a sessão
+        setSessaoExpirada(false);
     }, []);
 
     const value = useMemo(
-        () => ({user, status, login, logout}),
+        () => ({user, status, sessaoExpirada, login, logout}),
         [user, status, login, logout],
     );
 
