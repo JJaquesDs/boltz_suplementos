@@ -50,7 +50,7 @@ export class LoginUseCase {
   private async registrarFalhaLog(
     email: string,
     ip: string,
-    motivo: 'usuario_inexistente' | 'senha_errada',
+    motivo: 'usuario_inexistente' | 'senha_errada' | 'usuario_inativo',
     inicio: number,
   ): Promise<void> {
 
@@ -100,7 +100,7 @@ export class LoginUseCase {
       // registra erro na política e no log
       await this.registrarFalhaLog(email.valor, ip, 'usuario_inexistente', inicio);
 
-      throw new UnauthorizedException('Credenciais inválidas');
+      throw new UnauthorizedException('Credenciais inválidas.');
     }
 
     // se errar a senha, registra erros e lança exception
@@ -110,7 +110,13 @@ export class LoginUseCase {
       // registrando erro no log e na política
       await this.registrarFalhaLog(email.valor, ip, 'senha_errada', inicio);
 
-      throw new UnauthorizedException('Credenciais inválidas');
+      throw new UnauthorizedException('Credenciais inválidas.');
+    }
+
+    // verifica se o usuário está ativo (após a senha para não descobrirem situação da conta)
+    if (!user.props.isAtivo){
+      await this.registrarFalhaLog(email.valor, ip, 'usuario_inativo', inicio);
+      throw new UnauthorizedException('Credenciais inválidas.')
     }
 
     // Se tudo ok. Registra o sucesso (porém caso haja erros antigos o IP não zera contagem)

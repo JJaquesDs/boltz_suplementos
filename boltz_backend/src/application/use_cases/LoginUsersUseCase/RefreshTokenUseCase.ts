@@ -39,13 +39,6 @@ export class RefreshTokenUseCase {
     // se não existe, lança erro
     if (!armazenado) throw new UnauthorizedException('Sessão inválida.');
 
-    // if (armazenado.revokedAt) {
-    //   // verifica se o token já foi usado e revoga toda a família
-    //   const tkNaTolerancia = Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
-    //   if(!tkNaTolerancia) await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
-    //
-    //   throw new UnauthorizedException('Sessão inválida.')
-    // }
     if (armazenado.revokedAt) {
       const reusoImediato =
         Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
@@ -63,12 +56,16 @@ export class RefreshTokenUseCase {
     }
 
     // se já expirou, lança erro
-    if (armazenado.expiresAt.getTime() <= Date.now())
+    if (armazenado.expiresAt.getTime() <= Date.now()) {
       throw new UnauthorizedException('Sessão inválida.');
+    }
 
-    // verifica se tem um usuário
+    // verifica se tem um usuário ou se o usuário está inativo (se ficar inativo revoga a família do refresh token)
     const user = await this.userRepo.findById(armazenado.userId);
-    if (!user) throw new UnauthorizedException('Sessão inválida.');
+    if (!user || !user.props.isAtivo){
+      await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
+      throw new UnauthorizedException('Sessão inválida.');
+    }
 
     // assina o token de acesso
     const accessToken = this.tokenService.assinarAccessToken({

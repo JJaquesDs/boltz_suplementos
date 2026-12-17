@@ -4,7 +4,7 @@ export type EventoSeguranca =
       evento: 'login_falhou';
       email: string;
       ip: string;
-      motivo: 'usuario_inexistente' | 'senha_errada';
+      motivo: 'usuario_inexistente' | 'senha_errada' | 'usuario_inativo';
       duracaoMs: number;
     }
   | { evento: 'login_bloqueado'; email: string; ip: string; tentarApos: number }

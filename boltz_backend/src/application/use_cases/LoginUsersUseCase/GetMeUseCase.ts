@@ -14,9 +14,9 @@ export class GetMeUseCase {
 
   async execute(ator: AuthenticatedActor): Promise<UserResponseDTO>{
 
+    // checa se o usuário existe ou está ativo
     const user = await this.userRepo.findById(ator.id);
-
-    if (!user) {
+    if (!user || !user.props.isAtivo) {
       throw new UnauthorizedException('Sessão inválida.')
     }
 

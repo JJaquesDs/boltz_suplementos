@@ -10,7 +10,6 @@ export function toUserResponse (user: User): UserResponseDTO {
     email: user.props.email.valor,
     contato: user.props.contato,
     role: user.props.role,
-    isAtivo: user.props.isAtivo,
   };
 
 }

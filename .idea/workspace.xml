@@ -6,16 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/ports/AuthConfigPort.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/ports/AuthConfigPort.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/config/NestAuthConfigAdapter.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/config/NestAuthConfigAdapter.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/security/JwtTokenService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/security/JwtTokenService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthContext.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthContext.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvedor.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/LoginPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/ports/RegistroSeguranca.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/ports/RegistroSeguranca.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRepository.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,63 +58,63 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Vitest.AuthController (HTTP).Login bloqueado não entra.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.AuthController (HTTP).executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.AuthController (HTTP).login ok: devolve só o accessToken e grava o refresh em cookie httpOnly.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GetMeUseCase.Usuário existe, devolve id, name, email, password.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GetMeUseCase.Usuário não encontrado.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.150 falhas, chave não consome memória a cima do  limite.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.3 falhas na mesma chave.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.A falha mais antiga da janela e não mais antiga de todas.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.A falha mais antiga e mais antiga dentro da janela.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.Chave que nunca falhou não adiciona contador e mais antiga.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.Descarta a chave mais recente ao passar do limite.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chabe.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chave.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.Varredura das chaves.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.esquece falhas fora da janela.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.GuardarTentativasNaMemoria.registra 3 falhas na mesma chave.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.Email inexistente consulta de senhas nem é chamado.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.Ocorreu tudo certo .executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.Senha errada registra erro 1 vez e nao registra sucesso.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.bloqueado: não consulta o banco, não roda o bcrypt e não registra falha.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.LoginUserUseCase.tudo certo: registra sucesso, cria a sessão e devolve os tokens.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.PoliticaTentativasLogin.Acertar um login com email não vai desbloquear o ip.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.PoliticaTentativasLogin.Bloqueia na 50° falha do mesmo ip.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.PoliticaTentativasLogin.Bloqueia na 5° falha do mesmo email e ip.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.PoliticaTentativasLogin.Tempo de espera de acordo com primeira falha.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.PoliticaTentativasLogin.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.Teste de log (1).executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.Teste de log (2).executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.Teste de log.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.UpdateUserCase.Atualiza apenas o nome e não devolve a senha.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.nunca escreve segredos no log.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feat/front-login-integracao&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;prettierjs.PrettierConfiguration.Package&quot;: &quot;C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Vitest.AuthController (HTTP).Login bloqueado não entra.executor": "Run",
+    "Vitest.AuthController (HTTP).Logout, Set-cookie apaga e valor vazio em expires.executor": "Run",
+    "Vitest.AuthController (HTTP).executor": "Run",
+    "Vitest.AuthController (HTTP).login ok: devolve só o accessToken e grava o refresh em cookie httpOnly.executor": "Run",
+    "Vitest.GetMeUseCase.Usuário existe, devolve id, name, email, password.executor": "Run",
+    "Vitest.GetMeUseCase.Usuário não encontrado.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.150 falhas, chave não consome memória a cima do  limite.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.3 falhas na mesma chave.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.A falha mais antiga da janela e não mais antiga de todas.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.A falha mais antiga e mais antiga dentro da janela.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.Chave que nunca falhou não adiciona contador e mais antiga.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.Descarta a chave mais recente ao passar do limite.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chabe.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.Login bem sucedido zera a chave.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.Varredura das chaves.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.esquece falhas fora da janela.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.executor": "Run",
+    "Vitest.GuardarTentativasNaMemoria.registra 3 falhas na mesma chave.executor": "Run",
+    "Vitest.LoginUserUseCase.Email inexistente consulta de senhas nem é chamado.executor": "Run",
+    "Vitest.LoginUserUseCase.Ocorreu tudo certo .executor": "Run",
+    "Vitest.LoginUserUseCase.Senha errada registra erro 1 vez e nao registra sucesso.executor": "Run",
+    "Vitest.LoginUserUseCase.bloqueado: não consulta o banco, não roda o bcrypt e não registra falha.executor": "Run",
+    "Vitest.LoginUserUseCase.executor": "Run",
+    "Vitest.LoginUserUseCase.tudo certo: registra sucesso, cria a sessão e devolve os tokens.executor": "Run",
+    "Vitest.PoliticaTentativasLogin.Acertar um login com email não vai desbloquear o ip.executor": "Run",
+    "Vitest.PoliticaTentativasLogin.Bloqueia na 50° falha do mesmo ip.executor": "Run",
+    "Vitest.PoliticaTentativasLogin.Bloqueia na 5° falha do mesmo email e ip.executor": "Run",
+    "Vitest.PoliticaTentativasLogin.Tempo de espera de acordo com primeira falha.executor": "Run",
+    "Vitest.PoliticaTentativasLogin.executor": "Run",
+    "Vitest.Teste de log (1).executor": "Run",
+    "Vitest.Teste de log (2).executor": "Run",
+    "Vitest.Teste de log.executor": "Run",
+    "Vitest.UpdateUserCase.Atualiza apenas o nome e não devolve a senha.executor": "Run",
+    "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
+    "Vitest.nunca escreve segredos no log.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "fix/tabela-users",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier",
+    "ts.external.directory.path": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\typescript\\lib"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\module" />
