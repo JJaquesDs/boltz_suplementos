@@ -4,10 +4,15 @@ import {AuthContext, type AuthStatus} from "./AuthContext.ts";
 import {refreshSession} from "../../api/refreshSession.ts";
 import {getMe, loginUser, logoutUser} from "./apiAuth.ts";
 import {tokenStore} from "../../lib/tokenStore.ts";
+import { aoExpirarSessao } from "../../lib/authEvents.ts"
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({children}: { children: ReactNode }) {
+
+    // estados
     const [user, setUser] = useState<User | null>(null);
     const [status, setStatus] = useState<AuthStatus>('loading');
+    const [sessaoExpirada, setSessaoExpirada] = useState(false);
+
 
     // Ao abrir o app: tenta restaurar a sessão pelo cookie
     useEffect(() => {
@@ -30,12 +35,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         };
     }, []);
 
+    useEffect(() => {
+        return aoExpirarSessao(() => {
+            setUser(null);
+            setStatus('unauthenticated');
+            setSessaoExpirada(true);
+        });
+    }, []);
+
+    //
     const login = useCallback(async (email: string, password: string) => {
-        const { accessToken } = await loginUser({ email, password });
+        const {accessToken} = await loginUser({email, password});
         tokenStore.set(accessToken);
         try {
             setUser(await getMe());
             setStatus('authenticated');
+            setSessaoExpirada(false);
         } catch (error) {
             tokenStore.set(null);   // não deixa um token "órfão" se o /me falhar
             throw error;
@@ -54,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const value = useMemo(
-        () => ({ user, status, login, logout }),
+        () => ({user, status, login, logout}),
         [user, status, login, logout],
     );
 

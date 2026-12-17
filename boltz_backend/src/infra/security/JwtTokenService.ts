@@ -17,7 +17,7 @@ export class JwtTokenService implements ITokenService {
   // assina o token
   assinarAccessToken(payload: { sub: string; role: UserRole }): string {
     return jwt.sign(payload, this.authConfigPort.getJwtSecret(), {
-      expiresIn: '15min',
+      expiresIn: `${this.authConfigPort.getJwtAccessTtl()}`,
     });
   }
 
