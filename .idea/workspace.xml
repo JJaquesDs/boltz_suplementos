@@ -6,12 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/ports/RegistroSeguranca.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/ports/RegistroSeguranca.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +95,7 @@
     "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
     "Vitest.nunca escreve segredos no log.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "fix/tabela-users",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
