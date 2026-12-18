@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/lib/authEvents.ts" afterDir="false" />
-    </list>
+    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -95,7 +92,7 @@
     "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
     "Vitest.nunca escreve segredos no log.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "feat/cadastro-users",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
@@ -107,7 +104,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier",
-    "ts.external.directory.path": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\typescript\\lib"
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -252,6 +249,9 @@
       <workItem from="1797204688090" duration="4575000" />
       <workItem from="1797250213318" duration="16034000" />
       <workItem from="1797335410577" duration="13092000" />
+      <workItem from="1797508690187" duration="3852000" />
+      <workItem from="1797528501183" duration="602000" />
+      <workItem from="1797553154727" duration="3689000" />
     </task>
     <servers />
   </component>

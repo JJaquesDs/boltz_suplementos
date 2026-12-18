@@ -1,7 +1,7 @@
 import type { SubmitEvent } from "react";
 import {useState} from "react";
 import {getErrorMessage} from "../api/getErrorMessage.ts";
-import {useNavigate} from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {useAuth} from "../features/auth/useAuth.ts";
 
 export const LoginPage = () => {
@@ -13,6 +13,10 @@ export const LoginPage = () => {
     const [loading, setLoading] = useState(false);
     const { login, sessaoExpirada } = useAuth();
     const navigate = useNavigate();
+
+    const location = useLocation();
+    const cadastroOk = (location.state as { cadastroOk?: boolean } | null)?.cadastroOk;
+
 
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -43,9 +47,12 @@ export const LoginPage = () => {
 
             {error && <p>{error}</p>}
 
-            <button type="submit" disabled={loading}>
-                {loading ? 'Enviando...' : 'Entrar'}
-            </button>
+            {cadastroOk && <p role="status">Conta criada! Entre com seu email e senha.</p>}
+
+            <div>
+                <button type="submit" disabled={loading}>{loading ? 'Enviando...' : 'Entrar'}</button>
+                <Link to="/cadastro">Criar conta</Link>
+            </div>
 
         </form>
     )
