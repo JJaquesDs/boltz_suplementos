@@ -25,7 +25,7 @@ export type LoginInput = {
     password: string;
 }
 
-export async function createUser(data: CreateUserInput): Promise<User> {
+export async function createUser(data: { name: string; email: any; contato: any; password: any }): Promise<User> {
 
     const response = await http.post<User>('users/create', data);
     return response.data;

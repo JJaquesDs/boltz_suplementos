@@ -1,60 +1,100 @@
-import type { SubmitEvent } from "react";
-import {useState} from "react";
-import {getErrorMessage} from "../api/getErrorMessage.ts";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import {useAuth} from "../features/auth/useAuth.ts";
+import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getErrorMessage } from '../../api/getErrorMessage';
+import { useAuth } from '../../features/auth/useAuth';
+import { LoginCard } from './LoginCard';
+import {AlternarTema} from "../../components/ui/AlternarTema.tsx";
+import {Atmosfera} from "../../components/layouts/Atmosfera.tsx";
+import SocialIcons from "../../components/layouts/SocialIcons.tsx";
 
 export const LoginPage = () => {
 
-    // estados
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+
     const { login, sessaoExpirada } = useAuth();
     const navigate = useNavigate();
-
     const location = useLocation();
-    const cadastroOk = (location.state as { cadastroOk?: boolean } | null)?.cadastroOk;
+    const cadastroOk = (location.state as { cadastroOk?: boolean } | null)
+        ?.cadastroOk;
 
-
-
-    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-        event?.preventDefault();
-        setError('')
-        setLoading(true);
-
-        try{
+    async function processarLogin(email: string, password: string) {
+        try {
             await login(email, password);
             navigate('/dashboard');
-        } catch (error) {
-            getErrorMessage(error)
-        } finally {
-            setLoading(false);
+        } catch (err) {
+            setError(getErrorMessage(err));
         }
-
-
-
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <section>
+            <div className="relative overflow-hidden bg-tint-strong">
 
-            { sessaoExpirada && <p role="alert">Sua sessão expirou, Entre novamente.</p> }
+                <div className="mx-4 mt-4 flex justify-end">
+                    <AlternarTema />
+                </div>
 
-            <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <input placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)}/>
+                <Atmosfera className="absolute inset-0"/>
 
-            {error && <p>{error}</p>}
+                {/* div principal de conteúdo*/}
+                <div className="
+                    relative p-8
+                    lg:flex lg:flex-row-reverse
+                ">
+                    <h1 className="text-3xl font-black lg:hidden ">
+                        <span className="mr-2.5
+                        bg-linear-to-r
+                        from-red-700 via-red-500 to-red-400
+                        bg-clip-text text-transparent
+                        ">
+                            BOLTZ
+                        </span>
+                        PERFORMANCE
+                    </h1>
 
-            {cadastroOk && <p role="status">Conta criada! Entre com seu email e senha.</p>}
+                    <LoginCard
+                        noEnvio={processarLogin}
+                        error={error}
+                        sessaoExpirada={sessaoExpirada}
+                        cadastroOk={cadastroOk}
+                    />
 
-            <div>
-                <button type="submit" disabled={loading}>{loading ? 'Enviando...' : 'Entrar'}</button>
-                <Link to="/cadastro">Criar conta</Link>
+                    {/*div dos textos*/}
+                    <div className="w-full mt-12 ">
+                        <h1 className="
+                            text-2xl font-black hidden
+                            lg:flex
+                        ">
+                            <span className="mr-2.5
+                                bg-linear-to-r
+                                from-red-700 via-red-500 to-red-400
+                                bg-clip-text text-transparent
+                            ">
+                                BOLTZ
+                            </span>
+                            PERFORMANCE
+                        </h1>
+
+                        <div>
+                            <h2 className="text-6xl my-8 w-96">
+                                ENERGIA QUE NÃO
+                                <span className="ml-2.5 text-focus">
+                                ACABA
+                            </span>
+                            </h2>
+                            <p className="w-80">
+                                Produtos para quem treina de verdade. Entre e continua sua evolução.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="flex justify-center align-bottom my-5">
+                    <SocialIcons/>
+                </div>
             </div>
 
-        </form>
-    )
 
-}
+        </section>
+    );
+};

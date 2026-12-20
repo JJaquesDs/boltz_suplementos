@@ -12,7 +12,7 @@ export function VisitanteRoute() {
     if (status === 'authenticated'){
 
         const origem = (location.state as { origem?: string } | null)?.origem;
-        const destino = origem?.startwith('/') && !origem?.startwith('//') ? origem : '/dashboard';
+        const destino = origem?.startsWith('/') && !origem?.startsWith('//') ? origem : '/dashboard';
 
         return <Navigate to={destino} replace />
     }

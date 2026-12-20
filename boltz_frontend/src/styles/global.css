@@ -1,0 +1,282 @@
+/* globals.css — Loja de suplementos · preto, branco e vermelho
+   Tailwind CSS v4 puro. Cores em oklch, com o hex original no comentário.
+
+   Como funciona: cada cor tem um nome de função (ink, surface, brand...) e dois valores,
+   um em :root (claro) e outro em .dark (escuro). Os componentes usam só o nome
+   (bg-surface, text-ink...) e o tema troca sozinho. Tema escuro = classe "dark" no <html>. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    color-scheme: light;
+
+    /* Superfícies */
+    --canvas: oklch(0.969 0.015 17.4); /* #FFF1F1 */
+    --surface: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --raised: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --tint: oklch(0.945 0.027 17.6); /* #FFE6E6 */
+    --tint-strong: oklch(0.924 0.039 17.9); /* #FFDCDC */
+
+    /* Texto */
+    --ink: oklch(0.192 0.004 286.0); /* #141416 */
+    --ink-soft: oklch(0.370 0.012 285.8); /* #3F3F46 */
+    --ink-muted: oklch(0.442 0.015 285.8); /* #52525B */
+
+    /* Linhas, foco e links */
+    --line: oklch(0.884 0.036 17.9); /* #F0D0D0 */
+    --line-strong: oklch(0.636 0.013 286.0); /* #8A8A93 */
+    --focus: oklch(0.522 0.204 26.0); /* #C4121F */
+    --link: oklch(0.522 0.204 26.0); /* #C4121F */
+
+    /* Marca */
+    --brand: oklch(0.582 0.223 24.7); /* #E11D2E */
+    --brand-ink: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --brand-bright: oklch(0.559 0.225 24.0); /* #D90429 */
+    --danger: oklch(0.514 0.198 16.9); /* #BE123C */
+    --danger-ink: oklch(1.000 0.000 0.0); /* #FFFFFF */
+
+    /* Efeitos: neon, raios e névoa */
+    --neon: oklch(0.582 0.223 24.7); /* #E11D2E */
+    --glow: oklch(0.574 0.218 24.7 / 0.35); /* #DC1F2E @0.35 */
+    --bolt-glow: oklch(0.582 0.223 24.7 / 0.6); /* #E11D2E @0.6 */
+    --bolt-mid: oklch(0.582 0.223 24.7); /* #E11D2E */
+    --bolt-core: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --flash: oklch(1.000 0.000 0.0 / 0.7); /* #FFFFFF @0.7 */
+    --fog-1: oklch(0.582 0.223 24.7 / 0.5); /* #E11D2E @0.5 */
+    --fog-2: oklch(0.656 0.230 26.3 / 0.38); /* #FF3C3C @0.38 */
+    --fog-3: oklch(0.508 0.202 25.5 / 0.3); /* #BE0A1E @0.3 */
+    --fog-4: oklch(0.582 0.223 24.7 / 0.28); /* #E11D2E @0.28 */
+}
+
+.dark {
+    color-scheme: dark;
+
+    /* Superfícies */
+    --canvas: oklch(0.150 0.002 286.1); /* #0B0B0C */
+    --surface: oklch(0.174 0.004 286.0); /* #101012 */
+    --raised: oklch(0.219 0.006 285.9); /* #1A1A1D */
+    --tint: oklch(0.207 0.029 8.4); /* #231215 */
+    --tint-strong: oklch(0.236 0.039 9.8); /* #2E161A */
+
+    /* Texto */
+    --ink: oklch(0.970 0.000 0.0); /* #F5F5F5 */
+    --ink-soft: oklch(0.871 0.005 286.3); /* #D4D4D8 */
+    --ink-muted: oklch(0.772 0.011 286.1); /* #B4B4BC */
+
+    /* Linhas, foco e links */
+    --line: oklch(0.287 0.007 285.9); /* #2A2A2E */
+    --line-strong: oklch(0.499 0.014 285.9); /* #62626B */
+    --focus: oklch(0.688 0.201 24.1); /* #FF5A5A */
+    --link: oklch(0.735 0.163 21.9); /* #FF7A7A */
+
+    /* Marca */
+    --brand: oklch(0.582 0.223 24.7); /* #E11D2E */
+    --brand-ink: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --brand-bright: oklch(0.655 0.231 26.4); /* #FF3B3B */
+    --danger: oklch(0.514 0.198 16.9); /* #BE123C */
+    --danger-ink: oklch(1.000 0.000 0.0); /* #FFFFFF */
+
+    /* Efeitos: neon, raios e névoa */
+    --neon: oklch(0.643 0.243 27.6); /* #FF2A2A */
+    --glow: oklch(0.582 0.223 24.7 / 0.5); /* #E11D2E @0.5 */
+    --bolt-glow: oklch(0.642 0.244 27.7 / 0.85); /* #FF2828 @0.85 */
+    --bolt-mid: oklch(0.660 0.227 26.0); /* #FF4040 */
+    --bolt-core: oklch(1.000 0.000 0.0); /* #FFFFFF */
+    --flash: oklch(0.656 0.230 26.3 / 0.5); /* #FF3C3C @0.5 */
+    --fog-1: oklch(0.582 0.223 24.7 / 0.45); /* #E11D2E @0.45 */
+    --fog-2: oklch(0.642 0.244 27.7 / 0.28); /* #FF2828 @0.28 */
+    --fog-3: oklch(0.448 0.177 25.3 / 0.35); /* #A00A19 @0.35 */
+    --fog-4: oklch(0.582 0.223 24.7 / 0.22); /* #E11D2E @0.22 */
+}
+
+@theme inline {
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+
+    --radius-field: 0.5rem;   /* inputs e botões → rounded-field */
+    --radius-card: 1.125rem;  /* cartões e painéis → rounded-card */
+
+    --shadow-glow: 0 8px 28px var(--glow);  /* brilho vermelho do botão → shadow-glow */
+    --animate-fog: fog-drift 16s ease-in-out infinite alternate;
+    --animate-fog-slow: fog-drift 22s ease-in-out infinite alternate-reverse;
+
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-raised: var(--raised);
+    --color-tint: var(--tint);
+    --color-tint-strong: var(--tint-strong);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-muted: var(--ink-muted);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-focus: var(--focus);
+    --color-link: var(--link);
+    --color-brand: var(--brand);
+    --color-brand-ink: var(--brand-ink);
+    --color-brand-bright: var(--brand-bright);
+    --color-danger: var(--danger);
+    --color-danger-ink: var(--danger-ink);
+    --color-neon: var(--neon);
+    --color-glow: var(--glow);
+    --color-bolt-glow: var(--bolt-glow);
+    --color-bolt-mid: var(--bolt-mid);
+    --color-bolt-core: var(--bolt-core);
+    --color-flash: var(--flash);
+    --color-fog-1: var(--fog-1);
+    --color-fog-2: var(--fog-2);
+    --color-fog-3: var(--fog-3);
+    --color-fog-4: var(--fog-4);
+}
+
+@keyframes fog-drift {
+    to { transform: translate3d(70px, -40px, 0); }
+}
+
+@layer base {
+    *, ::before, ::after { border-color: var(--line); }
+    body { @apply bg-canvas text-ink font-sans; }
+    h1, h2, h3 { @apply font-display font-extrabold uppercase tracking-wide; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    ::selection { background: var(--brand); color: var(--brand-ink); }
+}
+
+/* Borda neon girando.
+   Só gira um gradiente com transform (roda na GPU, não repinta a cada quadro) e o brilho
+   é um box-shadow estático. Funciona melhor em cartões de proporção parecida com a de um
+   quadrado ou retângulo "deitado" (até ~2,5:1).
+   Uso: <div class="neon-border rounded-card"><div class="rounded-[inherit] bg-surface p-9">...</div></div> */
+@keyframes neon-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@utility neon-border {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2px;
+    box-shadow: 0 0 22px -2px var(--glow);
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        width: 300%;
+        height: 300%;
+        transform: translate(-50%, -50%);
+        background: conic-gradient(from 0deg, transparent 0 55%, var(--neon) 78%, #fff 92%, transparent 100%);
+        animation: neon-spin 4s linear infinite;
+        will-change: transform;
+    }
+}
+
+/* Raios caindo.
+   Um ciclo (--bolt-t) tem duas fases, como num raio de verdade:
+     0–20%   o "líder" desce de forma contínua, fino e fraco (o traço se desenha com stroke-dashoffset)
+     20%+    o raio principal acende o canal inteiro, pisca e apaga até 82%
+   O ciclo começa e termina com tudo invisível (opacity 0), então a volta ao início não pisca.
+   --bolt-t = duração do ciclo · --bolt-d = atraso (negativo = começa no meio do ciclo).
+   Os dois são declarados com @property (com valor inicial), então existem em qualquer elemento.
+   Pontas redondas, sem "pontinho" no início: o traço parte de dashoffset 1.05 (um pouco além
+   do fim do caminho) e o padrão é "1 2" (traço 1, vão 2), então nada do traço fica visível
+   enquanto ele ainda não começou a se desenhar. */
+@property --bolt-t {
+    syntax: "<time>";
+    inherits: true;
+    initial-value: 8s;
+}
+@property --bolt-d {
+    syntax: "<time>";
+    inherits: true;
+    initial-value: 0s;
+}
+@keyframes bolt-draw {
+    0%, 2% { stroke-dashoffset: 1.05; }
+    20%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bolt-draw-branch {
+    0%, 9% { stroke-dashoffset: 1.05; }
+    24%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bolt-fade {
+    0% { opacity: 0; }
+    2%, 20% { opacity: 0.5; }
+    21% { opacity: 1; }
+    24% { opacity: 0.3; }
+    28% { opacity: 1; }
+    33% { opacity: 0.45; }
+    38% { opacity: 0.95; }
+    55% { opacity: 0.4; }
+    82%, 100% { opacity: 0; }
+}
+@keyframes bolt-strike {
+    0%, 20% { opacity: 0; }
+    21% { opacity: 1; }
+    24% { opacity: 0.3; }
+    28% { opacity: 1; }
+    33% { opacity: 0.45; }
+    38% { opacity: 0.95; }
+    55% { opacity: 0.4; }
+    82%, 100% { opacity: 0; }
+}
+@keyframes bolt-flash {
+    0%, 19% { opacity: 0; }
+    21% { opacity: 1; }
+    24% { opacity: 0.3; }
+    28% { opacity: 0.9; }
+    42% { opacity: 0.15; }
+    60%, 100% { opacity: 0; }
+}
+@utility bolt-main {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    animation-name: bolt-draw;
+    animation-duration: var(--bolt-t);
+    animation-delay: var(--bolt-d);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@utility bolt-branch {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    animation-name: bolt-draw-branch;
+    animation-duration: var(--bolt-t);
+    animation-delay: var(--bolt-d);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@utility bolt-group {
+    will-change: opacity;
+    animation-name: bolt-fade;
+    animation-duration: var(--bolt-t);
+    animation-delay: var(--bolt-d);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@utility bolt-strike {
+    will-change: opacity;
+    animation-name: bolt-strike;
+    animation-duration: var(--bolt-t);
+    animation-delay: var(--bolt-d);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@utility bolt-flash {
+    will-change: opacity;
+    animation-name: bolt-flash;
+    animation-duration: var(--bolt-t);
+    animation-delay: var(--bolt-d);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neon-border::before,
+    .bolt-main, .bolt-branch, .bolt-group, .bolt-strike, .bolt-flash,
+    .animate-fog, .animate-fog-slow { animation: none; }
+}

@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { LoginPage } from "./pages/LoginPage";
-import { CadastroPage } from "./pages/CadastroPage";
+import { LoginPage } from "./pages/Login/LoginPage.tsx";
+import {CadastroPage} from "./pages/Cadastro/CadastroPage.tsx";
 import { DashboardPage } from "./pages/DashboardPage";
 import { VisitanteRoute } from "./routes/VisitanteRoute"
 import { ProtectedRoute } from "./routes/ProtectedRoute"

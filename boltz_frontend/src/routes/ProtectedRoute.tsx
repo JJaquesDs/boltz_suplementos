@@ -11,7 +11,7 @@ export function ProtectedRoute() {
 
     if(status === 'unauthenticated') {
         return <Navigate to="/login" replace state={
-            {from: location.pathname}
+            {origem: location.pathname}
         }/>
     }
 

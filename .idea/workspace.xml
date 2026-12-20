@@ -4,7 +4,30 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
+    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/Atmosfera.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/AuthCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/FormCampos.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/RelampagosClaros.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/SocialIcons.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/AlternarTema.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/EnviarButton.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvedor.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvedor.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/CadastroPage.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/routes/ProtectedRoute.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/routes/ProtectedRoute.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/routes/VisitanteRoute.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/routes/VisitanteRoute.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/vite.config.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,8 +36,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="CSS File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -92,10 +116,11 @@
     "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
     "Vitest.nunca escreve segredos no log.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feat/cadastro-users",
+    "git-widget-placeholder": "feat/estilizacao-inicial",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
+    "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -104,16 +129,17 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier",
-    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\typescript\\lib"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Login" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Cadastro" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\module" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\security\module" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\use_cases\LoginUsersUseCase" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\modules" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra" />
     </key>
   </component>
   <component name="RunManager" selected="Vitest.Fluxo de autenticação (e2e).Dono da conta em outro IP loga normalmente ">
@@ -252,6 +278,13 @@
       <workItem from="1797508690187" duration="3852000" />
       <workItem from="1797528501183" duration="602000" />
       <workItem from="1797553154727" duration="3689000" />
+      <workItem from="1797560190544" duration="10236000" />
+      <workItem from="1797594729128" duration="1087000" />
+      <workItem from="1797595822520" duration="5318000" />
+      <workItem from="1797728274992" duration="707000" />
+      <workItem from="1797728987595" duration="9367000" />
+      <workItem from="1797793859819" duration="1584000" />
+      <workItem from="1797797142917" duration="6270000" />
     </task>
     <servers />
   </component>
