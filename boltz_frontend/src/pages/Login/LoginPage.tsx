@@ -30,19 +30,19 @@ export const LoginPage = () => {
     }
 
     return (
-        <section>
-            <div className="relative overflow-hidden bg-tint-strong">
+        <section className="min-h-dvh bg-tint-strong">
+            <div className="relative flex flex-col min-h-dvh overflow-hidden bg-tint-strong">
 
                 <div className="mx-4 mt-4 flex justify-end">
                     <AlternarTema />
                 </div>
 
-                <Atmosfera className="absolute inset-0"/>
+                <Atmosfera className="pointer-events-none absolute inset-0"/>
 
                 {/* div principal de conteúdo*/}
                 <div className="
                     relative p-8
-                    lg:flex lg:flex-row-reverse
+                    lg:flex lg:flex-row-reverse lg:items-center lg:my-auto
                 ">
                     <h1 className="text-3xl font-black lg:hidden ">
                         <span className="mr-2.5
@@ -92,7 +92,7 @@ export const LoginPage = () => {
                     </div>
                 </div>
 
-                <div className="flex justify-center align-bottom my-5">
+                <div className="relative z-10 mt-auto flex justify-center my-5">
                     <SocialIcons/>
                 </div>
             </div>
