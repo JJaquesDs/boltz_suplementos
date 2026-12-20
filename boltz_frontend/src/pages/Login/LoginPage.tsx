@@ -9,7 +9,7 @@ import SocialIcons from "../../components/layouts/SocialIcons.tsx";
 
 export const LoginPage = () => {
 
-    const [error, setError] = useState('');
+    const [error, setError] = useState<string[]>([]);
 
     const { login, sessaoExpirada } = useAuth();
     const navigate = useNavigate();
@@ -18,6 +18,9 @@ export const LoginPage = () => {
         ?.cadastroOk;
 
     async function processarLogin(email: string, password: string) {
+
+        setError([]);
+
         try {
             await login(email, password);
             navigate('/dashboard');

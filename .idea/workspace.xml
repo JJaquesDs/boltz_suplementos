@@ -5,28 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/Atmosfera.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/AuthCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/FormCampos.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/RelampagosClaros.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/SocialIcons.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/AlternarTema.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/EnviarButton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/main.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/api/http.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvedor.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/auth/AuthProvedor.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/main.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/CadastroPage.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/routes/ProtectedRoute.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/routes/ProtectedRoute.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/routes/VisitanteRoute.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/routes/VisitanteRoute.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/vite.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/CreateUserDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/CreateUserDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/LoginDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/LoginDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/api/getErrorMessage.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/api/getErrorMessage.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -284,7 +270,7 @@
       <workItem from="1797728274992" duration="707000" />
       <workItem from="1797728987595" duration="9367000" />
       <workItem from="1797793859819" duration="1584000" />
-      <workItem from="1797797142917" duration="6270000" />
+      <workItem from="1797797142917" duration="9811000" />
     </task>
     <servers />
   </component>

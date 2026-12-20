@@ -2,11 +2,12 @@ import { IsNotEmpty, IsString, MinLength } from 'class-validator';
 
 export class LoginDto {
 
-  @IsString()
+  @IsString({message: 'Email inválido.'})
+  @IsNotEmpty({message: 'Email deve ser informado.'})
   email: string;
 
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({message: 'Senha deve ser informada.'})
   password: string;
 
 }

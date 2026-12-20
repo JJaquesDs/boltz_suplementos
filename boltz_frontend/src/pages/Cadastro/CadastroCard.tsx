@@ -10,13 +10,12 @@ export interface CadastroCardProps {
         contato: string,
         password: string,
     ) => Promise<void>;
-    error: string;
+    errosServidor: string[];
 }
 
-export function CadastroCard(
-    {
+export function CadastroCard({
         noEnvio,
-        error,
+        errosServidor,
     }: CadastroCardProps) {
 
     {/* use states */}
@@ -25,26 +24,31 @@ export function CadastroCard(
     const [contato, setContato] = useState('');
     const [password, setPassword] = useState('');
     const [confirmarPassword, setConfirmarPassword] = useState('');
-    const [desacordoEnviado, setDesacordoEnviado] = useState(false);
+
+    const [tentouEnviar, setTentouEnviar] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const desacordoTempoReal =
+    const senhasDiferentes =
         confirmarPassword.length > 0 && password !== confirmarPassword;
 
-    const mensagemDesacordo =
-        desacordoTempoReal || desacordoEnviado ? "As senhas não coincidem." : "";
+    const erroConfirmacaoSenha =
+        senhasDiferentes || (tentouEnviar && password !== confirmarPassword)
+            ? "As senhas não coincidem."
+            : null;
 
-    const mensagemErro = mensagemDesacordo || error;
+    const todosOsErros: string[] = [
+        ...(erroConfirmacaoSenha ? [erroConfirmacaoSenha] : []),
+        ...errosServidor,
+    ];
 
     async function processarFormEnvio(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
+        setTentouEnviar(true);
 
         if (password !== confirmarPassword) {
-            setDesacordoEnviado(true);
             return;
         }
 
-        setDesacordoEnviado(false);
         setLoading(true)
 
         try {
@@ -102,10 +106,10 @@ export function CadastroCard(
                         autoComplete="new-password"
                         placeholder="Senha (min. 8 dígitos)"
                         value={password}
-                        onChange={(e) => {
-                            setPassword(e.target.value);
-                            if (desacordoEnviado) setDesacordoEnviado(false);
-                        }}
+                        onChange={
+                            (e) =>
+                                setPassword(e.target.value)
+                        }
                     />
 
                     <FormCampos
@@ -115,16 +119,21 @@ export function CadastroCard(
                         autoComplete="new-password"
                         placeholder="Digite a senha novamente"
                         value={confirmarPassword}
-                        onChange={(e) => {
-                            setConfirmarPassword(e.target.value);
-                            if (desacordoEnviado) setDesacordoEnviado(false);
-                        }}
+                        onChange={
+                            (e) =>
+                                setConfirmarPassword(e.target.value)
+                        }
                     />
 
-                    {mensagemErro && (
-                        <p role="alert" className="text-danger text-xs mt-1">
-                            {mensagemErro}
-                        </p>
+                    {todosOsErros.length > 0 && (
+                        <ul
+                            role="alert"
+                            className="text-danger text-xs mt-1 space-y-0.5 list-disc pl-4"
+                        >
+                            {todosOsErros.map((msg, index) => (
+                                <li key={`${index}-${msg}`}>{msg}</li>
+                            ))}
+                        </ul>
                     )}
 
                     <div className="flex flex-col items-center my-2 text-lg font-semibold text-brand-ink">

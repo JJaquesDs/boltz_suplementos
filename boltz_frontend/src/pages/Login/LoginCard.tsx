@@ -6,7 +6,7 @@ import { FormCampos } from '../../components/layouts/FormCampos.tsx';
 
 export interface LoginCardProps {
     noEnvio: (email: string, password: string) => Promise<void>;
-    error: string;
+    error: string[];
     sessaoExpirada?: boolean;
     cadastroOk?: boolean;
 }
@@ -70,7 +70,13 @@ export function LoginCard({
                         onChange={(e) => setPassword(e.target.value)}
                     />
 
-                    {error && <p role="alert">{error}</p>}
+                    {error.length > 0 && (
+                        <ul className="mt-3 space-y-1 text-sm text-danger">
+                            {error.map((msg, index) => (
+                                <li key={`${index}-${msg}`}>• {msg}</li>
+                            ))}
+                        </ul>
+                    )}
 
                     {/* div botão enviar e criar conta */}
                     <div className="flex flex-col items-center my-2 text-lg font-semibold text-brand-ink">

@@ -7,7 +7,7 @@ import CadastroCard from "./CadastroCard.tsx";
 
 export const CadastroPage = () => {
 
-    const [error, setError] = useState('');
+    const [error, setError] = useState<string[]>([]);
 
     const navigate = useNavigate();
 
@@ -17,7 +17,9 @@ export const CadastroPage = () => {
         contato: string,
         password: string,
     ) {
-        setError('');
+
+        setError([]);
+
         try {
             await createUser({
                 name: nome,
@@ -54,7 +56,7 @@ export const CadastroPage = () => {
 
                 <CadastroCard
                     noEnvio={processarCadastro}
-                    error={error}
+                    errosServidor={error}
                 />
             </div>
         </section>
