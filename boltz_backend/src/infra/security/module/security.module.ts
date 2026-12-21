@@ -19,12 +19,14 @@ import { RegistroSeguranca } from '../../../application/ports/RegistroSeguranca.
 import { PinoRegistroSeguranca } from '../../logs/PinoRegistroSeguranca.js';
 import { LoggingModule } from '../../logs/module/logger.module.js';
 import { PINO_LOGGER } from '../../logs/Logger.js';
+import { RolesGuard } from '../../http/guards/RolesGuard.js';
 
 @Module({
   imports: [PrismaModule, LoggingModule],
   controllers: [],
   providers: [
     JwtGuard,
+    RolesGuard,
     RefreshTokenUseCase,
     RefreshTokenCleanJob,
     LimparRefTokenExpUseCase,

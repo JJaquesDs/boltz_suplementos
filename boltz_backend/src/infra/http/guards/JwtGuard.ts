@@ -29,7 +29,8 @@ export class JwtGuard implements CanActivate {
         role: decoded.role,
       } satisfies AuthenticatedActor;
       return true;
-    }catch {
+    }catch (error) {
+      console.log('[JwtGuard] authHeader:', JSON.stringify(authHeader));
       throw new UnauthorizedException('Token inválido ou expirado.');
     }
   }

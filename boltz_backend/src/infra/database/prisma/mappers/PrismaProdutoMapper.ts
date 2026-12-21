@@ -11,8 +11,8 @@ export class PrismaProdutoMapper {
       precoCusto: bruto.precoCusto,
       precoVenda: bruto.precoVenda,
       quantEstoque: bruto.quantEstoque,
-      saidasInd: bruto.saidasInd,
-      saidasCombo: bruto.saidasCombo,
+      saidasInd: bruto.saidasInd ?? 0,
+      saidasCombo: bruto.saidasCombo ?? 0,
     });
   }
 
@@ -25,8 +25,8 @@ export class PrismaProdutoMapper {
       precoCusto: produto.props.precoCusto,
       precoVenda: produto.props.precoVenda,
       quantEstoque: produto.props.quantEstoque,
-      saidasInd: produto.props.saidasInd,
-      saidasCombo: produto.props.saidasCombo,
+      saidasInd: produto.props.saidasInd ?? 0,
+      saidasCombo: produto.props.saidasCombo ?? 0,
     };
 
   }

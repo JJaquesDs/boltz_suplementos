@@ -1,0 +1,11 @@
+export class ProdutoNotFoundException extends Error {
+  public readonly campo?: string;
+
+  constructor(mensagem: string, campo?: string, opcoes?: ErrorOptions) {
+    super(mensagem, opcoes);
+
+    this.name = 'ProdutoNotFoundException';
+    this.campo = campo;
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}

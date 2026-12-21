@@ -20,26 +20,27 @@ export class CreateProdutoUseCase {
 
   async execute(dto: CreateProdutoDto): Promise<ProdutoResponseDto> {
 
-    const codigo = await this.produtosRepo.findByCodigo(dto.codProduto);
+      const codigo = await this.produtosRepo.findByCodigo(dto.codProduto);
 
-    if (codigo) {
-      throw new CodProdutoConflictException('O código já existe em outro produto.')
-    }
+      if (codigo) {
+        throw new CodProdutoConflictException(
+          'O código já existe em outro produto.',
+        );
+      }
 
-    const produto = new Produtos(
-      randomUUID(), {
+      const produto = new Produtos(randomUUID(), {
         nomeProduto: dto.nomeProduto,
         codProduto: dto.codProduto,
         precoCusto: dto.precoCusto,
         precoVenda: dto.precoVenda,
         quantEstoque: dto.quantEstoque,
+        saidasCombo: dto.saidasCombo,
         saidasInd: dto.saidasInd,
-        saidasCombo: dto.saidasCombo
       });
 
-    await this.produtosRepo.create(produto);
+      await this.produtosRepo.create(produto);
 
-    return toProdutoResponse(produto);
+      return toProdutoResponse(produto);
   }
 
 }

@@ -10,8 +10,8 @@ export function toProdutoResponse (produto: Produtos): ProdutoResponseDto {
     precoCusto: produto.props.precoCusto,
     precoVenda: produto.props.precoVenda,
     quantEstoque: produto.props.quantEstoque,
-    saidasInd: produto.props.saidasInd,
-    saidasCombo: produto.props.saidasCombo
-  }
+    saidasInd: produto.props.saidasInd ?? 0,
+    saidasCombo: produto.props.saidasCombo ?? 0,
+  };
 
 }
