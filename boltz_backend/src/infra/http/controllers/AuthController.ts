@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { LoginUseCase } from '../../../application/use_cases/LoginUsersUseCase/LoginUseCase.js';
 import { LogoutUseCase } from '../../../application/use_cases/LoginUsersUseCase/LogoutUseCase.js';
-import { LoginDto } from '../../../domain/dtos/requests/LoginDto.js';
+import { LoginDto } from '../../../domain/dtos/requests/users/LoginDto.js';
 import { JwtGuard } from '../guards/JwtGuard.js';
 import { CurrentUser } from '../decorators/CurrentUser.js';
 import type { AuthenticatedActor } from '../../../domain/auth/AuthenticatedActor.js';
@@ -20,7 +20,7 @@ import type { Response, Request } from 'express';
 import { getRefreshCookieClearOption, getRefreshCookieOption, lerRefreshCookie, REFRESH_COOKIE } from '../cookies/refreshCookies.js';
 import { RefreshTokenUseCase } from '../../../application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.js';
 import {Throttle} from "@nestjs/throttler";
-import { UserResponseDTO } from '../../../domain/dtos/responses/ReadUserDTO.js';
+import { UserResponseDTO } from '../../../domain/dtos/responses/users/ReadUserDTO.js';
 import { GetMeUseCase } from '../../../application/use_cases/LoginUsersUseCase/GetMeUseCase.js';
 
 @Controller('/auth')

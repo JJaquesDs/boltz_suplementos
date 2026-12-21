@@ -1,4 +1,4 @@
-import type { UserRole } from '../../entities/value_objects/user-role.vo.js';
+import type { UserRole } from '../../../entities/value_objects/user-role.vo.js';
 
 export type UserResponseDTO = {
   id: string;

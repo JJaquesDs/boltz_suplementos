@@ -4,7 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
+    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/produtos/CreateProdutoDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/CreateUserCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/CreateUserCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/UpdateUserCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/UpdateUserCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/CreateUserDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/CreateUserDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/LoginDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/LoginDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/UpdateUserDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/UpdateUserDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/entities/Produtos.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/entities/Produtos.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/AuthController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/AuthController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/UserController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/UserController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/prisma/schema.prisma" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,9 +26,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript File" />
         <option value="CSS File" />
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -93,7 +106,7 @@
     "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
     "Vitest.nunca escreve segredos no log.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feat/estilizacao-inicial",
+    "git-widget-placeholder": "feat/cadastro-produtos",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
@@ -112,11 +125,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\domain\dtos\requests\users" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Login" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Cadastro" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\module" />
       <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\security\module" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\use_cases\LoginUsersUseCase" />
     </key>
   </component>
   <component name="RunManager" selected="Vitest.Fluxo de autenticação (e2e).Dono da conta em outro IP loga normalmente ">

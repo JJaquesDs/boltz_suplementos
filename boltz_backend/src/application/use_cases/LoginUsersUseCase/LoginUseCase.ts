@@ -10,7 +10,7 @@ import type { IUserRepository } from '../../../domain/repositories/UserRepositor
 import { UserRepository } from '../../../domain/repositories/UserRepository.js';
 import type { IPasswordHasher } from '../../ports/PasswordHasher.js';
 import { PasswordHasher } from '../../ports/PasswordHasher.js';
-import { LoginDto } from '../../../domain/dtos/requests/LoginDto.js';
+import { LoginDto } from '../../../domain/dtos/requests/users/LoginDto.js';
 import { Email } from '../../../domain/entities/value_objects/email.vo.js';
 import type { ITokenService } from '../../ports/TokenService.js';
 import { TokenService } from '../../ports/TokenService.js';
