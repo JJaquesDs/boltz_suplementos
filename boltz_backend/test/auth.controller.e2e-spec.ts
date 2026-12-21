@@ -1,7 +1,7 @@
 import { configureApp } from '../src/app.setup.js';
 import { INestApplication } from '@nestjs/common';
 import { TokenService } from '../src/application/ports/TokenService.js';
-import { AuthController } from '../src/infra/http/controllers/AuthController.js';
+import { AuthController } from '../src/infra/http/controllers/users/AuthController.js';
 import { LoginUseCase } from '../src/application/use_cases/LoginUsersUseCase/LoginUseCase.js';
 import { RefreshTokenUseCase } from '../src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.js';
 import { LogoutUseCase } from '../src/application/use_cases/LoginUsersUseCase/LogoutUseCase.js';

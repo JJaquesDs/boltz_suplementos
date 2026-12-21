@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
-import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
+import type { IRefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
 
 
 @Injectable()

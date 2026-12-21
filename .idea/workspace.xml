@@ -5,18 +5,45 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/produtos/CreateProdutoDto.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/exceptions/produtosExceptions/CodProdutoConflictException.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/mappers/ProdutoResponseMapper.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/module/produto.module.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/CreateProdutoUseCase.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/GetAllProdutosUseCase.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/produtos/ProdutosRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/mappers/PrismaProdutoMapper.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/produtos/PrismaProdutosRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/produtos/ProdutoController.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/filters/produtosFilters/CodProdConflictExceptionFilter.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/app.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/app.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/app.setup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/app.setup.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/helpers/BuscarUser.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/helpers/BuscarUser.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/mappers/UserResponseMapper.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/module/user.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/module/user.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/GetMeUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LimparRefTokenExpUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LimparRefTokenExpUseCase.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LoginUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LogoutUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/LogoutUseCase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/LoginUsersUseCase/RefreshTokenUseCase.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/CreateUserCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/CreateUserCase.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/UpdateUserCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/UpdateUserCase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/CreateUserDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/CreateUserDto.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/LoginDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/LoginDto.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/UpdateUserDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/users/UpdateUserDto.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/entities/Produtos.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/entities/Produtos.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/AuthController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/AuthController.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/UserController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/UserController.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/prisma/schema.prisma" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/domain.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/domain.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/responses/produtos/ReadProdutosDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/responses/produtos/ReadProdutosDto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/RefreshTokenRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/users/RefreshTokenRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/UserRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/users/UserRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/generated/prisma/internal/class.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/generated/prisma/internal/class.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/generated/prisma/models/Produto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/generated/prisma/models/Produto.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/modules/prisma.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/modules/prisma.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRefreshTokenRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/users/PrismaRefreshTokenRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/PrismaRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/users/PrismaUserRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/AuthController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/users/AuthController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/UserController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/users/UserController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/security/module/security.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/security/module/security.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/test/auth.controller.e2e-spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/test/auth.controller.e2e-spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/test/doubles/InMemoryRefreshTokenRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/test/doubles/InMemoryRefreshTokenRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/test/doubles/InMemoryUserRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/test/doubles/InMemoryUserRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/test/fluxoautenticacao.e2e-spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/test/fluxoautenticacao.e2e-spec.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -125,11 +152,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\domain\dtos\requests\users" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Login" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_frontend\src\pages\Cadastro" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\application\module" />
-      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\security\module" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\http\controllers\users" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\infra\database\prisma\repository\users" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\domain\repositories\produtos" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\domain\repositories\users" />
+      <recent name="C:\Users\J Vitor\OneDrive\Desktop\react\boltz_suplementos\boltz_backend\src\domain\dtos\responses\users" />
     </key>
   </component>
   <component name="RunManager" selected="Vitest.Fluxo de autenticação (e2e).Dono da conta em outro IP loga normalmente ">

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { UserRepository } from '../../../domain/repositories/UserRepository.js';
-import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
+import { UserRepository } from '../../../domain/repositories/users/UserRepository.js';
+import type { IUserRepository } from '../../../domain/repositories/users/UserRepository.js';
 import { PasswordHasher } from '../../ports/PasswordHasher.js';
 import type { IPasswordHasher } from '../../ports/PasswordHasher.js';
 import { UpdateUserDto } from '../../../domain/dtos/requests/users/UpdateUserDto.js';

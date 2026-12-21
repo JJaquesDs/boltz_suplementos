@@ -1,6 +1,7 @@
 
 
-export type UserResponseDTO = {
+export type ProdutoResponseDto = {
+  id: string;
   nomeProduto: string;
   codProduto: string;
   precoCusto: number;

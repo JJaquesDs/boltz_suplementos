@@ -10,6 +10,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http'
 import type { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'node:crypto';
+import { CodProdConflictExceptionFilter } from './infra/http/filters/produtosFilters/CodProdConflictExceptionFilter.js';
 
 export function configureApp(app: INestApplication) {
 
@@ -53,7 +54,8 @@ export function configureApp(app: INestApplication) {
       new EmailConflictExceptionFilter(),
       new UserNotFoundExceptionFilter(),
       new ForbiddenActionExceptionFIlter(),
-      new LoginAttemptsExceptionFilter()
+      new LoginAttemptsExceptionFilter(),
+      new CodProdConflictExceptionFilter()
     );
 
     // para aceitar cookies

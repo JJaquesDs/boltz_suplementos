@@ -3,8 +3,8 @@ import type {
   IRefreshTokenRepository,
   NewRefreshToken,
   StoredRefreshToken,
-} from '../../../../domain/repositories/RefreshTokenRepository.js';
-import { PrismaService } from '../../../../prisma/prisma.service.js';
+} from '../../../../../domain/repositories/users/RefreshTokenRepository.js';
+import { PrismaService } from '../../../../../prisma/prisma.service.js';
 
 @Injectable()
 export class PrismaRefreshTokenRepository implements IRefreshTokenRepository {

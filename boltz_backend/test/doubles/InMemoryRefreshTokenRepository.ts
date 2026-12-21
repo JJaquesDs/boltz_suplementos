@@ -3,7 +3,7 @@ import {
   IRefreshTokenRepository,
   NewRefreshToken,
   StoredRefreshToken,
-} from '../../src/domain/repositories/RefreshTokenRepository.js';
+} from '../../src/domain/repositories/users/RefreshTokenRepository.js';
 
 export class InMemoryRefreshTokenRepository implements IRefreshTokenRepository {
   public items: StoredRefreshToken[] = [];

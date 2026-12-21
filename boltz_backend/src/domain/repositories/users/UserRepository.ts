@@ -1,5 +1,5 @@
-import type { User } from '../entities/User.js';
-import type { Email } from '../entities/value_objects/email.vo.js';
+import type { User } from '../../entities/User.js';
+import type { Email } from '../../entities/value_objects/email.vo.js';
 
 export interface IUserRepository {
   findById(id: string): Promise<User | null>;

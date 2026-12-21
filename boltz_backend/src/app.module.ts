@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import {APP_GUARD} from "@nestjs/core";
+import { ProdutoModule } from './application/module/produto.module.js';
 
 @Module({
   imports: [
@@ -16,7 +17,8 @@ import {APP_GUARD} from "@nestjs/core";
     }),
     ScheduleModule.forRoot(),
     ThrottlerModule.forRoot([{name: 'default', ttl: 60_000, limit: 300}]),
-    UserModule
+    UserModule,
+    ProdutoModule,
   ],
   controllers: [],
   providers: [

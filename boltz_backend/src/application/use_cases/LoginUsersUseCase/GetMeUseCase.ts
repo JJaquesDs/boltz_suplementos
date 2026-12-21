@@ -1,6 +1,6 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
-import { UserRepository } from '../../../domain/repositories/UserRepository.js';
-import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
+import { UserRepository } from '../../../domain/repositories/users/UserRepository.js';
+import type { IUserRepository } from '../../../domain/repositories/users/UserRepository.js';
 import { AuthenticatedActor } from '../../../domain/auth/AuthenticatedActor.js';
 import { UserResponseDTO } from '../../../domain/dtos/responses/users/ReadUserDTO.js';
 import { toUserResponse } from '../../mappers/UserResponseMapper.js';

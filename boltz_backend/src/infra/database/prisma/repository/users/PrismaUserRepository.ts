@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import type {
   IUserRepository
-} from '../../../../domain/repositories/UserRepository.js';
-import { PrismaService } from '../../../../prisma/prisma.service.js';
-import { PrismaUserMapper } from '../mappers/PrismaUserMapper.js';
-import type { User } from '../../../../domain/entities/User.js';
-import type { Email } from '../../../../domain/entities/value_objects/email.vo.js';
-import { Prisma } from '../../../../generated/prisma/client.js';
-import { EmailConflictException } from '../../../../application/exceptions/EmailConflictException.js';
+} from '../../../../../domain/repositories/users/UserRepository.js';
+import { PrismaService } from '../../../../../prisma/prisma.service.js';
+import { PrismaUserMapper } from '../../mappers/PrismaUserMapper.js';
+import type { User } from '../../../../../domain/entities/User.js';
+import type { Email } from '../../../../../domain/entities/value_objects/email.vo.js';
+import { Prisma } from '../../../../../generated/prisma/client.js';
+import { EmailConflictException } from '../../../../../application/exceptions/EmailConflictException.js';
 
 @Injectable()
 export class PrismaUserRepository implements IUserRepository {

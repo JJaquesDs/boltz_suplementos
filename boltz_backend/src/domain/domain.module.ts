@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CreateUserUseCase } from '../application/use_cases/UsersUseCases/CreateUserCase.js';
-import {UserController} from "../infra/http/controllers/UserController.js";
+import {UserController} from "../infra/http/controllers/users/UserController.js";
 
 @Module({
   imports: [],

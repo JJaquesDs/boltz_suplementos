@@ -593,10 +593,10 @@ export interface ProdutoDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * @param {ProdutoFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all Produtos
-   * const produtos = await prisma.produto.findMany()
+   * const produtosExceptions = await prisma.produto.findMany()
    * 
    * // Get first 10 Produtos
-   * const produtos = await prisma.produto.findMany({ take: 10 })
+   * const produtosExceptions = await prisma.produto.findMany({ take: 10 })
    * 
    * // Only select the `id`
    * const produtoWithIdOnly = await prisma.produto.findMany({ select: { id: true } })

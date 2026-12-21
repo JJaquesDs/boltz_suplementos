@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { TokenService } from '../../ports/TokenService.js';
 import type { ITokenService } from '../../ports/TokenService.js';
-import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
-import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
+import type { IRefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
 import { RegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 import type { IRegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 

@@ -1,4 +1,4 @@
-import type { IUserRepository } from '../../src/domain/repositories/UserRepository.js';
+import type { IUserRepository } from '../../src/domain/repositories/users/UserRepository.js';
 import { User } from '../../src/domain/entities/User.js';
 import { Email } from '../../src/domain/entities/value_objects/email.vo.js';
 

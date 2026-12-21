@@ -6,16 +6,16 @@ import {
 
 import { randomUUID } from 'node:crypto';
 
-import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
-import { UserRepository } from '../../../domain/repositories/UserRepository.js';
+import type { IUserRepository } from '../../../domain/repositories/users/UserRepository.js';
+import { UserRepository } from '../../../domain/repositories/users/UserRepository.js';
 import type { IPasswordHasher } from '../../ports/PasswordHasher.js';
 import { PasswordHasher } from '../../ports/PasswordHasher.js';
 import { LoginDto } from '../../../domain/dtos/requests/users/LoginDto.js';
 import { Email } from '../../../domain/entities/value_objects/email.vo.js';
 import type { ITokenService } from '../../ports/TokenService.js';
 import { TokenService } from '../../ports/TokenService.js';
-import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
-import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
+import type { IRefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
 import {
   REFRESH_TOKEN_TTL_MS,
   SESSION_MAX_TEMP_MS,

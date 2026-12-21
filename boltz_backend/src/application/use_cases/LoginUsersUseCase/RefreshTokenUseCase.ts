@@ -1,10 +1,10 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
-import { UserRepository } from '../../../domain/repositories/UserRepository.js';
-import type { IUserRepository } from '../../../domain/repositories/UserRepository.js';
+import { UserRepository } from '../../../domain/repositories/users/UserRepository.js';
+import type { IUserRepository } from '../../../domain/repositories/users/UserRepository.js';
 import { TokenService } from '../../ports/TokenService.js';
 import type { ITokenService } from '../../ports/TokenService.js';
-import { RefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
-import type { IRefreshTokenRepository } from '../../../domain/repositories/RefreshTokenRepository.js';
+import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
+import type { IRefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
 import { REFRESH_TOKEN_TTL_MS, REUSO_MAX_MS } from '../../auth/constants.js';
 import { RegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 import type { IRegistroSeguranca } from '../../ports/RegistroSeguranca.js';

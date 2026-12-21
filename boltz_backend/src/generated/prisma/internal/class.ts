@@ -203,7 +203,7 @@ export interface PrismaClient<
     * Example usage:
     * ```ts
     * // Fetch zero or more Produtos
-    * const produtos = await prisma.produto.findMany()
+    * const produtosExceptions = await prisma.produto.findMany()
     * ```
     */
   get produto(): Prisma.ProdutoDelegate<ExtArgs, { omit: OmitOpts }>;
