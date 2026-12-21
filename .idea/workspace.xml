@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginPage.tsx" afterDir="false" />
-    </list>
+    <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -264,7 +261,7 @@
       <workItem from="1797728274992" duration="707000" />
       <workItem from="1797728987595" duration="9367000" />
       <workItem from="1797793859819" duration="1584000" />
-      <workItem from="1797797142917" duration="12953000" />
+      <workItem from="1797797142917" duration="13905000" />
     </task>
     <servers />
   </component>
