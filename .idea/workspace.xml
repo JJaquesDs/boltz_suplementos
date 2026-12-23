@@ -5,22 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/exceptions/produtosExceptions/ProdutoNotFoundException.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/DeleteProdutoUseCase.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/UpdateProdutosUseCase.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/decorators/RolesUser.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/filters/produtosFilters/ProdNotFoundExceptionFilter.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/guards/RolesGuard.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosPainel.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/apiProdutos.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/UsuariosPainel.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/app.setup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/app.setup.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/mappers/ProdutoResponseMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/mappers/ProdutoResponseMapper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/module/produto.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/module/produto.module.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/CreateProdutoUseCase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/ProdutosUseCases/CreateProdutoUseCase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/produtos/CreateProdutoDto.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/dtos/requests/produtos/CreateProdutoDto.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/mappers/PrismaProdutoMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/mappers/PrismaProdutoMapper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/produtos/ProdutoController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/produtos/ProdutoController.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/guards/JwtGuard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/guards/JwtGuard.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/security/module/security.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/security/module/security.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,8 +22,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="CSS File" />
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -280,7 +271,9 @@
       <workItem from="1797793859819" duration="1584000" />
       <workItem from="1797797142917" duration="13905000" />
       <workItem from="1797860733883" duration="1822000" />
-      <workItem from="1797863920386" duration="2805000" />
+      <workItem from="1797863920386" duration="10929000" />
+      <workItem from="1798025961601" duration="743000" />
+      <workItem from="1798026711599" duration="7183000" />
     </task>
     <servers />
   </component>

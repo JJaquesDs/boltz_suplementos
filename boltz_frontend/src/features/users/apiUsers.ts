@@ -20,6 +20,10 @@ export type UpdateUserInput = {
     password: string;
 }
 
+export type UserResumo = Pick<User, 'id' | 'name' | 'email' | 'role'> & { contato: string };
+
+export const getAllUsers = async () => (await http.get<UserResumo[]>('users/all')).data;
+
 export type LoginInput = {
     email: string;
     password: string;
