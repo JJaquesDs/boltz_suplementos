@@ -64,8 +64,9 @@ export function configureApp(app: INestApplication) {
     app.enableCors({
       origin: process.env.FRONTEND_URL,
       credentials: true,
+      methods: ['GET', 'HEAD', 'POST', 'PATCH', 'PUT', 'DELETE'],
       exposedHeaders: ['Retry-After', 'X-Request-Id'],
-      maxAge: 600
+      maxAge: 600,
     });
 
     app.use(cookieParser());

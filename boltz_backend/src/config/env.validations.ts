@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsNumber, IsString, validateSync } from 'class-validator';
+import { isNotEmpty, IsNotEmpty, IsNumber, IsString, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 
 
@@ -8,9 +8,17 @@ class EnvironmentsVariables {
   @IsNotEmpty()
   JWT_SECRET!: string;
 
+  @IsNotEmpty()
+  JWT_ACCESS_TTL: string;
+
   @IsNumber()
   PORT!: number;
 
+  @IsNotEmpty()
+  DATABASE_URL: string;
+
+  @IsNotEmpty()
+  FRONTEND_URL: string;
 }
 
 export function validarEnv(config: Record<string, unknown>){
