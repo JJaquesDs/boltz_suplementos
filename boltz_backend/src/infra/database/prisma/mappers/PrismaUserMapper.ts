@@ -1,5 +1,4 @@
 import { User } from '../../../../domain/entities/User.js';
-import { Email } from '../../../../domain/entities/value_objects/email.vo.js';
 import { UserRole } from '../../../../domain/entities/value_objects/user-role.vo.js';
 
 import {
@@ -10,7 +9,7 @@ export class PrismaUserMapper {
   static toDomain(raw: PrismaUser): User {
     return new User(raw.id, {
       name: raw.name,
-      email: Email.criarEmail(raw.email),
+      email: raw.email,
       contato: raw.contato,
       password: raw.password,
       role: raw.role as UserRole,
@@ -22,7 +21,7 @@ export class PrismaUserMapper {
     return {
       id: user.id,
       name: user.props.name,
-      email: user.props.email.valor,
+      email: user.props.email,
       contato: user.props.contato,
       password: user.props.password,
       role: user.props.role,

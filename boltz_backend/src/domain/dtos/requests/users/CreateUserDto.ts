@@ -1,5 +1,11 @@
-import { IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
-
+import {
+  IsNotEmpty,
+  IsEmail,
+  IsString,
+  Matches,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 import { Transform } from 'class-transformer';
 
 export class CreateUserDto {
@@ -7,7 +13,7 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'Nome deve ser informado.' })
   name: string;
 
-  @IsString({ message: 'Email inválido.' })
+  @IsEmail({}, { message: 'Email inválido.' })
   @IsNotEmpty({ message: 'Email deve ser informado.' })
   email: string;
 
@@ -21,8 +27,9 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'Contato deve ser informado.' })
   contato: string;
 
-  @IsString()
+  @IsString({ message: 'A senha deve ser um texto.' })
   @IsNotEmpty({ message: 'Senha deve ser informada.' })
-  @MinLength(8, {message: 'Senha deve conter pelo menos 8 dígitos.'})
+  @MinLength(8, { message: 'Senha deve conter pelo menos 8 dígitos.' })
+  @MaxLength(24, { message: 'Senha não pode ultrapassar 24 caracteres.' })
   password: string;
 }

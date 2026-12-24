@@ -20,7 +20,6 @@ import { ForbiddenActionExceptionFIlter } from '../../filters/ForbiddenActionExc
 import { JwtGuard } from '../../guards/JwtGuard.js';
 import { CurrentUser } from '../../decorators/CurrentUser.js';
 import type { AuthenticatedActor } from '../../../../domain/auth/AuthenticatedActor.js';
-import { type IUserRepository, UserRepository } from '../../../../domain/repositories/users/UserRepository.js';
 import { GetUsersUseCase } from '../../../../application/use_cases/UsersUseCases/GetUsersUseCase.js';
 import { RolesGuard } from '../../guards/RolesGuard.js';
 import { UserRole } from '../../../../generated/prisma/enums.js';

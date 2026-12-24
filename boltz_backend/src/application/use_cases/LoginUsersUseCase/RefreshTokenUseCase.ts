@@ -3,11 +3,15 @@ import { UserRepository } from '../../../domain/repositories/users/UserRepositor
 import type { IUserRepository } from '../../../domain/repositories/users/UserRepository.js';
 import { TokenService } from '../../ports/TokenService.js';
 import type { ITokenService } from '../../ports/TokenService.js';
-import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
+import {
+  RefreshTokenRepository,
+  StoredRefreshToken,
+} from '../../../domain/repositories/users/RefreshTokenRepository.js';
 import type { IRefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
 import { REFRESH_TOKEN_TTL_MS, REUSO_MAX_MS } from '../../auth/constants.js';
 import { RegistroSeguranca } from '../../ports/RegistroSeguranca.js';
 import type { IRegistroSeguranca } from '../../ports/RegistroSeguranca.js';
+import { User } from '../../../domain/entities/User.js';
 
 @Injectable()
 export class RefreshTokenUseCase {
@@ -31,16 +35,17 @@ export class RefreshTokenUseCase {
     if (!tokenBruto) throw new UnauthorizedException('Sessão inválida.');
 
     // cria o token
-    const tokenHash = this.tokenService.hashRefreshToken(tokenBruto);
+    const tokenHash: string = this.tokenService.hashRefreshToken(tokenBruto);
 
     // busca se existe um token no banco
-    const armazenado = await this.refreshTokenRepo.findByHash(tokenHash);
+    const armazenado: StoredRefreshToken | null =
+      await this.refreshTokenRepo.findByHash(tokenHash);
 
     // se não existe, lança erro
     if (!armazenado) throw new UnauthorizedException('Sessão inválida.');
 
     if (armazenado.revokedAt) {
-      const reusoImediato =
+      const reusoImediato: boolean =
         Date.now() - armazenado.revokedAt.getTime() < REUSO_MAX_MS;
 
       if (!reusoImediato) {
@@ -61,20 +66,20 @@ export class RefreshTokenUseCase {
     }
 
     // verifica se tem um usuário ou se o usuário está inativo (se ficar inativo revoga a família do refresh token)
-    const user = await this.userRepo.findById(armazenado.userId);
+    const user: User | null = await this.userRepo.findById(armazenado.userId);
     if (!user || !user.props.isAtivo){
       await this.refreshTokenRepo.revogarFamilia(armazenado.familyId);
       throw new UnauthorizedException('Sessão inválida.');
     }
 
     // assina o token de acesso
-    const accessToken = this.tokenService.assinarAccessToken({
+    const accessToken: string = this.tokenService.assinarAccessToken({
       sub: user.id,
       role: user.props.role,
     });
 
     // gera o refresh token
-    const refreshToken = this.tokenService.gerarRefreshToken();
+    const refreshToken: string = this.tokenService.gerarRefreshToken();
 
     // tempo de expiração do token nunca ultrapassa o limite da sessao
     const expiraEm = new Date(
@@ -82,7 +87,7 @@ export class RefreshTokenUseCase {
     );
 
     // rotaciona o token, cria caso não houver ou atualiza a data de revogação
-    const rotated = await this.refreshTokenRepo.rotate(armazenado.id, {
+    const rotated: boolean = await this.refreshTokenRepo.rotate(armazenado.id, {
       userId: user.id,
       familyId: armazenado.familyId,
       tokenHash: this.tokenService.hashRefreshToken(refreshToken), // cria o hash do token para salvar no banco

@@ -6,7 +6,7 @@ export function toUserResponse (user: User): UserResponseDTO {
   return {
     id: user.id,
     name: user.props.name,
-    email: user.props.email.valor,
+    email: user.props.email,
     contato: user.props.contato,
     role: user.props.role,
   };

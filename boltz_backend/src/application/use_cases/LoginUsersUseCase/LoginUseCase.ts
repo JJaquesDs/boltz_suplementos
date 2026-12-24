@@ -11,7 +11,6 @@ import { UserRepository } from '../../../domain/repositories/users/UserRepositor
 import type { IPasswordHasher } from '../../ports/PasswordHasher.js';
 import { PasswordHasher } from '../../ports/PasswordHasher.js';
 import { LoginDto } from '../../../domain/dtos/requests/users/LoginDto.js';
-import { Email } from '../../../domain/entities/value_objects/email.vo.js';
 import type { ITokenService } from '../../ports/TokenService.js';
 import { TokenService } from '../../ports/TokenService.js';
 import { RefreshTokenRepository } from '../../../domain/repositories/users/RefreshTokenRepository.js';
@@ -79,16 +78,19 @@ export class LoginUseCase {
   }> {
 
     // marcando instante inicial para logs
-    const inicio = performance.now();
-    const email: Email = Email.criarEmail(dto.email);
+    const inicio: number = performance.now();
+    const email: string = dto.email;
 
     // se o usuário tiver bloqueado, não chega ao bcrypt e consultas em banco
-    const decisao = await this.politicaLogin.checar(email.valor, ip);
+    const decisao = await this.politicaLogin.checar(email, ip);
     if(decisao.bloqueado) {
 
       // registra no log
       this.registroSeguranca.registrar({
-        evento: 'login_bloqueado', email: email.valor, ip, tentarApos: decisao.tentarApos
+        evento: 'login_bloqueado',
+        email: email,
+        ip: ip,
+        tentarApos: decisao.tentarApos
       });
       throw new LoginAttemptsException(decisao.tentarApos);
     }
@@ -98,7 +100,7 @@ export class LoginUseCase {
     if (!user) {
 
       // registra erro na política e no log
-      await this.registrarFalhaLog(email.valor, ip, 'usuario_inexistente', inicio);
+      await this.registrarFalhaLog(email, ip, 'usuario_inexistente', inicio);
 
       throw new UnauthorizedException('Credenciais inválidas.');
     }
@@ -108,19 +110,19 @@ export class LoginUseCase {
     if (!passwordMatches) {
 
       // registrando erro no log e na política
-      await this.registrarFalhaLog(email.valor, ip, 'senha_errada', inicio);
+      await this.registrarFalhaLog(email, ip, 'senha_errada', inicio);
 
       throw new UnauthorizedException('Credenciais inválidas.');
     }
 
     // verifica se o usuário está ativo (após a senha para não descobrirem situação da conta)
     if (!user.props.isAtivo){
-      await this.registrarFalhaLog(email.valor, ip, 'usuario_inativo', inicio);
+      await this.registrarFalhaLog(email, ip, 'usuario_inativo', inicio);
       throw new UnauthorizedException('Credenciais inválidas.')
     }
 
     // Se tudo ok. Registra o sucesso (porém caso haja erros antigos o IP não zera contagem)
-    await this.politicaLogin.registerSuccess(email.valor, ip);
+    await this.politicaLogin.registerSuccess(email, ip);
 
     // registrando sucesso e tempo da ação
     this.registroSeguranca.registrar({

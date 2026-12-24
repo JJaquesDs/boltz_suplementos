@@ -9,6 +9,7 @@ export function UsuariosPainel() {
     const [erros, setErros] = useState<string[]>([]);
     const [editando, setEditando] = useState<UserResumo | 'novo' | null>(null);
 
+
     const carregar = useCallback(() => {
         setErros([]);
         getAllUsers().then(setUsers).catch((e) => setErros(getErrorMessage(e)));
@@ -23,20 +24,20 @@ export function UsuariosPainel() {
         <section className="space-y-4">
 
             {editando && (
-
-                <UserForm key={editando === 'novo' ? 'novo' : editando.name}
-                          user={editando === 'novo' ? null : editando}
-                          aoCancelar={() => setEditando(null)}
-                          aoSalvar={() => {
-                              setEditando(null);
-                              carregar();
-                          }}
+                <UserForm
+                    key={editando === 'novo' ? 'novo' : editando.id}
+                    user={editando === 'novo' ? null : editando}
+                    aoCancelar={() => setEditando(null)}
+                    aoSalvar={() => {
+                        setEditando(null);
+                        carregar();
+                    }}
                 />
             )}
 
 
             <div className="overflow-x-auto rounded-card border border-line bg-surface">
-                <table className="w-full text-left text-sm [&_td]:p-3 [&_th]:p-3">
+                <table className="w-full text-left text-sm [&_td]:p-3">
                     <thead className="bg-tint">
                     <tr>
                         <th>Nome</th>
@@ -48,7 +49,7 @@ export function UsuariosPainel() {
                     </thead>
                     <tbody>
                     {users.map((u) => (
-                        <tr key={u.name} className="border-t border-line">
+                        <tr key={u.id} className="border-t border-line">
                             <td>{u.name}</td>
                             <td>{u.email}</td>
                             <td>{u.contato}</td>

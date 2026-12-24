@@ -5,7 +5,6 @@ import type {
 import { PrismaService } from '../../../../../prisma/prisma.service.js';
 import { PrismaUserMapper } from '../../mappers/PrismaUserMapper.js';
 import type { User } from '../../../../../domain/entities/User.js';
-import type { Email } from '../../../../../domain/entities/value_objects/email.vo.js';
 import { Prisma } from '../../../../../generated/prisma/client.js';
 import { EmailConflictException } from '../../../../../application/exceptions/EmailConflictException.js';
 
@@ -18,9 +17,9 @@ export class PrismaUserRepository implements IUserRepository {
     return raw ? PrismaUserMapper.toDomain(raw) : null;
   }
 
-  async findByEmail(email: Email): Promise<User | null> {
+  async findByEmail(email: string): Promise<User | null> {
     const raw = await this.prisma.user.findUnique({
-      where: { email: email.valor },
+      where: { email: email },
     });
     return raw ? PrismaUserMapper.toDomain(raw) : null;
   }
@@ -43,6 +42,7 @@ export class PrismaUserRepository implements IUserRepository {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'){
         throw new EmailConflictException('Email já cadastrado.');
       }
+      throw error;
     }
 
   }
