@@ -1,6 +1,6 @@
 import {
   Body,
-  Controller,
+  Controller, Get, Inject,
   Param,
   Patch,
   Post,
@@ -20,6 +20,11 @@ import { ForbiddenActionExceptionFIlter } from '../../filters/ForbiddenActionExc
 import { JwtGuard } from '../../guards/JwtGuard.js';
 import { CurrentUser } from '../../decorators/CurrentUser.js';
 import type { AuthenticatedActor } from '../../../../domain/auth/AuthenticatedActor.js';
+import { type IUserRepository, UserRepository } from '../../../../domain/repositories/users/UserRepository.js';
+import { GetUsersUseCase } from '../../../../application/use_cases/UsersUseCases/GetUsersUseCase.js';
+import { RolesGuard } from '../../guards/RolesGuard.js';
+import { UserRole } from '../../../../generated/prisma/enums.js';
+import { Roles } from '../../decorators/RolesUser.js';
 
 @Controller('users')
 @UseFilters(
@@ -32,6 +37,7 @@ export class UserController {
   constructor(
     private readonly createUserUseCase: CreateUserUseCase,
     private readonly updateUserUseCase: UpdateUserCase,
+    private readonly getUsersUseCase: GetUsersUseCase,
   ) {}
 
   @Post('/create')
@@ -47,5 +53,15 @@ export class UserController {
     @CurrentUser() actor: AuthenticatedActor,
   ): Promise<UserResponseDTO> {
     return this.updateUserUseCase.execute(id, dto, actor);
+  }
+
+  @Get('/all')
+  @UseGuards(JwtGuard, RolesGuard)
+  @Roles(UserRole.SUPERUSER, UserRole.ADMIN)
+  async getAll(
+    @CurrentUser() actor: AuthenticatedActor,
+  ): Promise<UserResponseDTO[]> {
+
+    return this.getUsersUseCase.findAll();
   }
 }

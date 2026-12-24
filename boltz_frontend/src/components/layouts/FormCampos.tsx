@@ -19,7 +19,11 @@ export function FormCampos({
             <input
                 id={id}
                 aria-invalid={!!error}
-                className={`border border-gray-500 rounded-sm h-8 m-1 px-3 ${className}`}
+                className={`
+                    border border-gray-500 rounded-sm h-8 m-1 px-3 
+                    hover:bg-tint focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500
+                    ${className}`
+                }
                 {...props}
             />
             {error && <p role="alert">{error}</p>}

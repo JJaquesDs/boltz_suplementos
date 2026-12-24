@@ -24,6 +24,7 @@ import { GetMeUseCase } from '../use_cases/LoginUsersUseCase/GetMeUseCase.js';
 import { SecurityModule } from '../../infra/security/module/security.module.js';
 import {RefreshTokenUseCase} from "../use_cases/LoginUsersUseCase/RefreshTokenUseCase.js";
 import { LoggingModule } from '../../infra/logs/module/logger.module.js';
+import { GetUsersUseCase } from '../use_cases/UsersUseCases/GetUsersUseCase.js';
 
 
 @Module({
@@ -41,6 +42,7 @@ import { LoggingModule } from '../../infra/logs/module/logger.module.js';
     LoginUseCase,
     GetMeUseCase,
     LogoutUseCase,
+    GetUsersUseCase,
     PoliticaTentativasLogin,
     { provide: RefreshTokenRepository, useClass: PrismaRefreshTokenRepository },
     { provide: AuthConfigPort, useClass: NestAuthConfigAdapter },

@@ -25,6 +25,14 @@ export class PrismaUserRepository implements IUserRepository {
     return raw ? PrismaUserMapper.toDomain(raw) : null;
   }
 
+  async findAll(): Promise<User[]> {
+
+    const usersList = await this.prisma.user.findMany({})
+
+    return usersList.map(PrismaUserMapper.toDomain);
+
+  }
+
   async create(user: User): Promise<void> {
     try {
       await this.prisma.user.create({

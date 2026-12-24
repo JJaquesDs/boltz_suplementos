@@ -5,13 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a54fb4e0-775c-4b8b-a042-7a3420e82224" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosForm.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosPainel.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/apiProdutos.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/UsuariosPainel.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_backend/src/application/use_cases/UsersUseCases/GetUsersUseCase.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/SecondaryButton.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/hooks/useSelecaoExclusao.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/UserForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/application/module/user.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/application/module/user.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/users/UserRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/domain/repositories/users/UserRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/users/PrismaUserRepository.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/database/prisma/repository/users/PrismaUserRepository.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/users/UserController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_backend/src/infra/http/controllers/users/UserController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/FormCampos.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/components/layouts/FormCampos.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/components/ui/AlternarTema.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/AlternarTema.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/components/ui/EnviarButton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/components/ui/EnviarButton.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosPainel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/produtos/ProdutosPainel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/users/UsuariosPainel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/UsuariosPainel.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/features/users/apiUsers.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Cadastro/CadastroCard.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/DashboardPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/pages/Login/LoginCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/boltz_frontend/src/styles/global.css" beforeDir="false" afterPath="$PROJECT_DIR$/boltz_frontend/src/styles/global.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +35,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="CSS File" />
-        <option value="TypeScript File" />
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -101,7 +114,7 @@
     "Vitest.UpdateUserCase.Lanva conflito quando o novo email já pertence a outro usuário.executor": "Run",
     "Vitest.nunca escreve segredos no log.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feat/cadastro-produtos",
+    "git-widget-placeholder": "feat/dashboard-users",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/J Vitor/OneDrive/Desktop/react/boltz_suplementos",
@@ -114,8 +127,8 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "prettierjs.PrettierConfiguration.Package": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\prettier",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_backend\\node_modules\\typescript\\lib"
+    "settings.editor.selected.configurable": "configurable.tailwindcss",
+    "ts.external.directory.path": "C:\\Users\\J Vitor\\OneDrive\\Desktop\\react\\boltz_suplementos\\boltz_frontend\\node_modules\\@typescript\\typescript-win32-x64\\lib"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -274,6 +287,10 @@
       <workItem from="1797863920386" duration="10929000" />
       <workItem from="1798025961601" duration="743000" />
       <workItem from="1798026711599" duration="7183000" />
+      <workItem from="1798064853646" duration="177000" />
+      <workItem from="1798065035834" duration="248000" />
+      <workItem from="1798065325085" duration="1648000" />
+      <workItem from="1798066990895" duration="16164000" />
     </task>
     <servers />
   </component>

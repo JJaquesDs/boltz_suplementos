@@ -3,6 +3,7 @@ import { FormCampos } from '../../components/layouts/FormCampos.tsx';
 import EnviarButton from '../../components/ui/EnviarButton.tsx';
 import { getErrorMessage } from '../../api/getErrorMessage.ts';
 import { createProduto, updateProduto, type Produto } from './apiProdutos.ts';
+import SecondaryButton from "../../components/ui/SecondaryButton.tsx";
 
 const CAMPOS = [
     ['nomeProduto', 'Nome'], ['codProduto', 'Código'],
@@ -12,7 +13,10 @@ const CAMPOS = [
 
 type Props = { produto: Produto | null; aoSalvar: () => void; aoCancelar: () => void };
 
-export function ProdutoForm({ produto, aoSalvar, aoCancelar }: Props) {
+export function ProdutoForm(
+    { produto, aoSalvar, aoCancelar }: Props
+) {
+
     const [valores, setValores] = useState<Record<string, string>>(() =>
         Object.fromEntries(CAMPOS.map(([k]) => [k, String(produto?.[k] ?? '')])));
     const [erros, setErros] = useState<string[]>([]);
@@ -43,7 +47,10 @@ export function ProdutoForm({ produto, aoSalvar, aoCancelar }: Props) {
 
     return (
         <form onSubmit={salvar} className="rounded-card border border-line bg-surface p-5 text-sm">
-            <h2 className="text-xl">{produto ? 'Alterar produto' : 'Novo produto'}</h2>
+            <h2 className="text-xl font-black">
+                {produto ? 'Alterar produto' : 'Novo produto'}
+            </h2>
+            {/* Campos para editar ou criar produto */}
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {CAMPOS.map(([k, rotulo]) => {
                     const texto = k === 'nomeProduto' || k === 'codProduto';
@@ -56,12 +63,12 @@ export function ProdutoForm({ produto, aoSalvar, aoCancelar }: Props) {
                     );
                 })}
             </div>
+
             {erros.map((m) => <p key={m} role="alert" className="text-danger">{m}</p>)}
+
             <div className="mt-4 flex gap-2">
-                <EnviarButton loading={loading} loadingText="Salvando..." className="rounded-field bg-brand px-4 py-2 font-semibold text-brand-ink">
-                    Salvar produto
-                </EnviarButton>
-                <button type="button" onClick={aoCancelar} className="rounded-field border border-line-strong px-4 py-2">Cancelar</button>
+                <EnviarButton loading={loading} className="bg-brand" type="submit" text="Salvar" />
+                <SecondaryButton text="Cancelar" onClick={aoCancelar} />
             </div>
         </form>
     );

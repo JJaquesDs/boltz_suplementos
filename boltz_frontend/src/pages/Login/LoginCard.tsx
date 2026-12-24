@@ -79,17 +79,14 @@ export function LoginCard({
                     )}
 
                     {/* div botão enviar e criar conta */}
-                    <div className="flex flex-col items-center my-2 text-lg font-semibold text-brand-ink">
+                    <div className="flex flex-col items-center my-2 text-brand-ink">
                         <EnviarButton
+                            size="lg"
                             loading={loading}
-                            className="
-                            cursor-pointer bg-focus
-                            rounded-sm
-                            h-10 w-full
-                        "
-                        >
-                            Entrar
-                        </EnviarButton>
+                            className="bg-brand"
+                            text="Enviar"
+                            type="submit"
+                        />
 
                         <p className="text-sm text-ink mt-2">
                             Não tem conta?

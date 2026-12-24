@@ -1,44 +1,32 @@
 import { http } from "../../api/http.ts";
 
-export type User = {
-    id: string;
+export type UserInput = {
     name: string;
     email: string;
+    contato: string;
     password: string;
-    role: 'SUPERUSER' | 'ADMIN' | 'MANAGER' | 'USER';
 }
 
-export type CreateUserInput = {
-    name: string;
-    email: string;
-    password: string;
+export type User = UserInput & { id: string, role: 'SUPERUSER' | 'ADMIN' | 'MANAGER' | 'USER'
 };
 
-export type UpdateUserInput = {
-    name: string;
-    email: string;
-    password: string;
-}
 
-export type UserResumo = Pick<User, 'id' | 'name' | 'email' | 'role'> & { contato: string };
+export type UserResumo = Pick<User, 'id' | 'name' | 'email' | 'contato' | 'password' | 'role'> & { contato: string };
 
-export const getAllUsers = async () => (await http.get<UserResumo[]>('users/all')).data;
+export const getAllUsers = async () => (
+    await http.get<UserResumo[]>('users/all')
+).data;
 
 export type LoginInput = {
     email: string;
     password: string;
 }
 
-export async function createUser(data: { name: string; email: any; contato: any; password: any }): Promise<User> {
+export const createUser = async (data: UserInput) => (
+    await http.post<User>('users/create', data)
+).data;
 
-    const response = await http.post<User>('users/create', data);
-    return response.data;
 
-}
-
-export async function updateUser(data: UpdateUserInput): Promise<User>{
-
-    const response = await http.patch<User>('users/update/:id', data);
-    return response.data;
-
-}
+export const updateUser = async (id: string, data: UserInput): Promise<User> => (
+    await http.patch<User>(`users/update/${id}`, data)
+).data

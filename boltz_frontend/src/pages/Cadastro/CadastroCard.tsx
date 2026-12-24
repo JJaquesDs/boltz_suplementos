@@ -138,15 +138,13 @@ export function CadastroCard({
 
                     <div className="flex flex-col items-center my-2 text-lg font-semibold text-brand-ink">
                         <EnviarButton
+                            type="submit"
+                            size="lg"
+                            text="Enviar"
                             loading={loading}
                             disabled={loading}
-                            className="
-                                cursor-pointer bg-focus
-                                rounded-sm
-                                h-10 w-full
-                        ">
-                            Enviar
-                        </EnviarButton>
+                            className="bg-brand"
+                        />
                     </div>
 
 

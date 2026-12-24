@@ -6,6 +6,8 @@ export interface IUserRepository {
 
   findByEmail(email: Email): Promise<User | null>;
 
+  findAll(): Promise<User[]>;
+
   create(user: User): Promise<void>;
 
   update(user: User): Promise<void>;
