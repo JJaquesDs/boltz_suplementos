@@ -1,10 +1,10 @@
-import type {User} from "../users/apiUsers.ts";
 import {type ReactNode, useCallback, useEffect, useMemo, useState} from "react";
 import {AuthContext, type AuthStatus} from "./AuthContext.ts";
 import {refreshSession} from "../../api/refreshSession.ts";
 import {getMe, loginUser, logoutUser} from "./apiAuth.ts";
 import {tokenStore} from "../../lib/tokenStore.ts";
 import { aoExpirarSessao } from "../../lib/authEvents.ts"
+import type {User} from "../users/types.ts";
 
 export function AuthProvedor({children}: { children: ReactNode }) {
 

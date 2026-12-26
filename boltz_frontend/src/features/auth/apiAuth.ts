@@ -1,5 +1,6 @@
 import {http} from "../../api/http.ts";
-import type {LoginInput, User} from "../users/apiUsers.ts";
+import type {LoginInput} from "./types.ts";
+import type {User} from "../users/types.ts";
 
 export type AuthResponse = { accessToken: string };
 

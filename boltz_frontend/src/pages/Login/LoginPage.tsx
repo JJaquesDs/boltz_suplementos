@@ -57,7 +57,7 @@ export const LoginPage = () => {
 
                     <LoginCard
                         noEnvio={processarLogin}
-                        error={error}
+                        errosServidor={error}
                         sessaoExpirada={sessaoExpirada}
                         cadastroOk={cadastroOk}
                     />

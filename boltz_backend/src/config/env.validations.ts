@@ -1,4 +1,4 @@
-import { isNotEmpty, IsNotEmpty, IsNumber, IsString, validateSync } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsString, validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 
 

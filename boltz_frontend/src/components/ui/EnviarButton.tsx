@@ -40,6 +40,8 @@ export function EnviarButton({
         .filter(Boolean)
         .join(" ");
 
+    const label = children ?? text;
+
     return (
         <button
             type={type}
@@ -48,17 +50,20 @@ export function EnviarButton({
             className={composedClassName}
             {...props}
         >
-            {loading ? loadingText : children}
-            <span
-                data-text={text}
-                className="inline-flex flex-col items-center justify-center
+            {loading ? (
+                <span>{loadingText}</span>
+            ) : (
+                <span
+                    data-text={typeof label === "string" ? label : undefined}
+                    className="inline-flex flex-col items-center justify-center
                 transition-transform duration-300 ease-in-out
                 group-hover:scale-105 group-hover:font-semibold
                 after:invisible after:h-0 after:overflow-hidden
                 after:font-semibold after:content-[attr(data-text)] after:select-none"
-            >
-                {text}
+                >
+                {label}
             </span>
+            )}
         </button>
     );
 }

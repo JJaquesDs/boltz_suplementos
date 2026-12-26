@@ -1,4 +1,6 @@
-import { useState, type SubmitEvent } from "react";
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cadastroSchema, type CadastroForm } from '../../features/users/schemas/cadastroSchema.ts';
 import {AuthCard} from "../../components/layouts/AuthCard.tsx";
 import {FormCampos} from "../../components/layouts/FormCampos.tsx";
 import EnviarButton from "../../components/ui/EnviarButton.tsx";
@@ -13,60 +15,27 @@ export interface CadastroCardProps {
     errosServidor: string[];
 }
 
-export function CadastroCard({
-        noEnvio,
-        errosServidor,
-    }: CadastroCardProps) {
+export function CadastroCard({ noEnvio, errosServidor }: CadastroCardProps) {
 
-    {/* use states */}
-    const [nome, setNome] = useState('');
-    const [email, setEmail] = useState('');
-    const [contato, setContato] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmarPassword, setConfirmarPassword] = useState('');
+    const {
+        register,
+        handleSubmit,
+        formState: { errors, isSubmitting },
+    } = useForm({
+        resolver: zodResolver(cadastroSchema),
+        defaultValues: { name: '', email: '', contato: '', password: '', confirmarSenha: '' },
+    });
 
-    const [tentouEnviar, setTentouEnviar] = useState(false);
-    const [loading, setLoading] = useState(false);
-
-    const senhasDiferentes =
-        confirmarPassword.length > 0 && password !== confirmarPassword;
-
-    const erroConfirmacaoSenha =
-        senhasDiferentes || (tentouEnviar && password !== confirmarPassword)
-            ? "As senhas não coincidem."
-            : null;
-
-    const todosOsErros: string[] = [
-        ...(erroConfirmacaoSenha ? [erroConfirmacaoSenha] : []),
-        ...errosServidor,
-    ];
-
-    async function processarFormEnvio(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
-        setTentouEnviar(true);
-
-        if (password !== confirmarPassword) {
-            return;
-        }
-
-        setLoading(true)
-
-        try {
-            await noEnvio(
-                nome,
-                email,
-                contato,
-                password,
-            )
-        } finally {
-            setLoading(false);
-        }
+    async function aoEnviar(dados: CadastroForm) {
+        await noEnvio(dados.name, dados.email, dados.contato.replace(/\D/g, ''), dados.password);
     }
+
+
 
     return (
         <section className="flex justify-center mt-8">
             <AuthCard title="Cadastrar" subtitle="Cadastrar sua conta">
-                <form onSubmit={processarFormEnvio}
+                <form onSubmit={handleSubmit(aoEnviar)} noValidate
                       className="flex flex-col gap-y-1 font-semibold text-sm"
                 >
                     <FormCampos
@@ -75,8 +44,8 @@ export function CadastroCard({
                         type="text"
                         autoComplete="off"
                         placeholder="Digite seu nome"
-                        value={nome}
-                        onChange={(e) => setNome(e.target.value)}
+                        error={errors.name?.message}
+                        {...register('name')}
                     />
 
                     <FormCampos
@@ -85,8 +54,8 @@ export function CadastroCard({
                         type="email"
                         autoComplete="email"
                         placeholder="seu-email@email.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        error={errors.email?.message}
+                        {...register('email')}
                     />
 
                     <FormCampos
@@ -95,8 +64,8 @@ export function CadastroCard({
                         type="tel"
                         autoComplete="tel"
                         placeholder="Digite seu contato (com DDD)"
-                        value={contato}
-                        onChange={(e) => setContato(e.target.value)}
+                        error={errors.contato?.message}
+                        {...register('contato')}
                     />
 
                     <FormCampos
@@ -105,11 +74,8 @@ export function CadastroCard({
                         type="password"
                         autoComplete="new-password"
                         placeholder="Senha (min. 8 dígitos)"
-                        value={password}
-                        onChange={
-                            (e) =>
-                                setPassword(e.target.value)
-                        }
+                        error={errors.password?.message}
+                        {...register('password')}
                     />
 
                     <FormCampos
@@ -118,20 +84,14 @@ export function CadastroCard({
                         type="password"
                         autoComplete="new-password"
                         placeholder="Digite a senha novamente"
-                        value={confirmarPassword}
-                        onChange={
-                            (e) =>
-                                setConfirmarPassword(e.target.value)
-                        }
+                        error={errors.confirmarSenha?.message}
+                        {...register('confirmarSenha')}
                     />
 
-                    {todosOsErros.length > 0 && (
-                        <ul
-                            role="alert"
-                            className="text-danger text-xs mt-1 space-y-0.5 list-disc pl-4"
-                        >
-                            {todosOsErros.map((msg, index) => (
-                                <li key={`${index}-${msg}`}>{msg}</li>
+                    {errosServidor?.length > 0 && (
+                        <ul role="alert" className="text-red-500 text-xs mt-1">
+                            {errosServidor.map((erro, i) => (
+                                <li key={`${erro}-${i}`}>{erro}</li>
                             ))}
                         </ul>
                     )}
@@ -141,8 +101,8 @@ export function CadastroCard({
                             type="submit"
                             size="lg"
                             text="Enviar"
-                            loading={loading}
-                            disabled={loading}
+                            loading={isSubmitting}
+                            disabled={isSubmitting}
                             className="bg-brand"
                         />
                     </div>

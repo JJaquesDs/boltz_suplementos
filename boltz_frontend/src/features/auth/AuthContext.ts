@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type {User} from "../users/apiUsers.ts";
+import type {User} from "../users/types.ts";
 
 
 export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated';

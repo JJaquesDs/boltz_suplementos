@@ -3,20 +3,21 @@ import { tokenStore } from '../lib/tokenStore';
 import { refreshSession } from './refreshSession';
 import { emitirSessaoExpirada } from '../lib/authEvents.ts';
 
-const ROTAS_SEM_TOKEN = [
-    '/auth/login',
-    '/auth/register',
-    '/auth/cadastro',
-    '/auth/refresh',
-    '/auth/logout',
-];
+const ROTAS_PUBLICAS = new Set(['/auth/login', '/auth/refresh', '/auth/logout']);
+const PREFIXOS_PUBLICOS = ['/auth/register/'];
 
 type ConfigComRetry = InternalAxiosRequestConfig & { _retry?: boolean };
 
+// cobre chamadas escritas sem a barra inicial
+function normalizarCaminho(url?: string): string {
+    if (!url) return '';
+    const semQuery = url.split('?')[0];
+    return semQuery.startsWith('/') ? semQuery : `/${semQuery}`;
+}
+
 function isRotaSemToken(url?: string): boolean {
-    if (!url) return false;
-    const caminho = url.split('?')[0];
-    return ROTAS_SEM_TOKEN.some((rota) => caminho.endsWith(rota));
+    const caminho = normalizarCaminho(url);
+    return ROTAS_PUBLICAS.has(caminho) || PREFIXOS_PUBLICOS.some((p) => caminho.startsWith(p));
 }
 
 export const http = axios.create({
